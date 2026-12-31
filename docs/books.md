@@ -21,6 +21,7 @@ permalink: /books/
 - The Science of Can and Can’t — Chiara Marletto
 - Love and Math — Edward Frenkel
 - Portals to a New Reality: Five Experiments to Unlock the Future of Physics — Vlatko Vedral
+- Bold Conjectures, Volume II: Essays Across Physics — Conjecture Institute
 
 ## Programming / Computing / Engineering
 
