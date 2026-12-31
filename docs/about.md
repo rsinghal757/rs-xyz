@@ -7,6 +7,8 @@ I'm Rohit. For money and fun, I do software design and engineering. I'm based in
 
 I run Perigee, an independent software design and engineering studio. I work with companies on their products and build a few of my own. I'm particularly interested in computers, AI, physics and rockets.
 
+Away from work and physics, I enjoy chess, watching Test cricket, books, and music.
+
 ## Work
 
 - **2024–present · Independent** — Worked with 64Facets, HackerEarth, BiteSpeed, IKAG, Predis and others. Started Perigee in 2026.
