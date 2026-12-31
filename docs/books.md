@@ -4,6 +4,12 @@ title: Books
 permalink: /books/
 ---
 
+## Currently Reading
+
+- Local Quantum Mechanics: Everett, Many Worlds, and Reality — Alyssa Ney (ed.)
+- Ignition! — John Drury Clark
+- The Blind Watchmaker — Richard Dawkins
+
 ## Philosophy / Thinking / Reality
 
 - The Beginning of Infinity — David Deutsch
