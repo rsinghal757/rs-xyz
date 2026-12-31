@@ -76,7 +76,7 @@ permalink: /books/
 
 ## Psychology / Self
 
-- 12 Rules for Life — Jordan Peterson
+- 12 Rules for Life <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Jordan Peterson
 - How to Be Yourself — Ellen Hendriksen
 - The Monk who sold his Ferrari
 
