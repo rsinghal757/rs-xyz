@@ -2,9 +2,8 @@
 @media (prefers-color-scheme: dark) { :root { --paper: #181818; --ink: #ececec; --muted: #a9a9a9; --link: #a1c4ff; --line: #333; } }
 * { box-sizing: border-box; }
 body { max-width: 44rem; margin: 0; padding: 0 1.5rem 5rem; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size: 16px; line-height: 1.7; color: var(--ink); background: var(--paper); }
-@media (min-width: 900px) { body { max-width: min(44rem, 50vw); } }
-header { position: relative; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem; border-bottom: 1px solid transparent; padding: 1.1rem 0; margin-bottom: 3rem; }
-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); box-shadow: 0 0 0 100vmax var(--line); clip-path: inset(0 -100vmax); pointer-events: none; }
+@media (min-width: 900px) { body { max-width: min(45.5rem, 50vw); padding-left: 3rem; } }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 1.1rem 0; margin-bottom: 3rem; }
 a { color: var(--link); text-underline-offset: .2em; }
 .name { color: var(--ink); font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .95rem; font-weight: 650; text-decoration: none; letter-spacing: -.035em; white-space: nowrap; }
 .name-prefix { color: var(--link); }
@@ -14,6 +13,7 @@ nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: underline
 h1 { font-size: 1.65rem; line-height: 1.25; font-weight: 650; letter-spacing: -.035em; margin: 0 0 1.25rem; }
 .post-list { list-style: none; padding: 0; margin: 1.5rem 0; }
 .post-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .post-list li { padding: 1.15rem 0; } }
 time { color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .essay h1 { margin-bottom: .3rem; }
 .essay-body { margin-top: 2rem; }
