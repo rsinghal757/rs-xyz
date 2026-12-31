@@ -57,7 +57,7 @@ permalink: /books/
 - The Mom Test — Rob Fitzpatrick
 - The Practice — Seth Godin
 - The 4-Hour Workweek — Timothy Ferriss
-- The Almanack of Naval Ravikant — Eric Jorgenson
+- The Almanack of Naval Ravikant <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Eric Jorgenson
 - Essays — Paul Graham
 
 ## Economics / Money / Society
