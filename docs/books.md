@@ -12,9 +12,9 @@ permalink: /books/
 
 ## Philosophy / Thinking / Reality
 
-- The Beginning of Infinity <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — David Deutsch
-- The Fabric of Reality <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — David Deutsch
-- Physics and Philosophy <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Werner Heisenberg
+- The Beginning of Infinity <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — David Deutsch
+- The Fabric of Reality <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — David Deutsch
+- Physics and Philosophy <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Werner Heisenberg
 - The Problems of Philosophy — Bertrand Russell
 - The Conquest of Happiness — Bertrand Russell
 - The Pig That Wants to Be Eaten — Julian Baggini
@@ -23,15 +23,15 @@ permalink: /books/
 
 - A Brief History of Time — Stephen Hawking
 - Something Deeply Hidden — Sean Carroll
-- The Science of Can and Can’t <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Chiara Marletto
+- The Science of Can and Can’t <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Chiara Marletto
 - Love and Math — Edward Frenkel
-- Portals to a New Reality: Five Experiments to Unlock the Future of Physics <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Vlatko Vedral
+- Portals to a New Reality: Five Experiments to Unlock the Future of Physics <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Vlatko Vedral
 - Bold Conjectures, Volume II: Essays Across Physics — Conjecture Institute
 
 ## Programming / Computing / Engineering
 
-- Code: The Hidden Language of Computer Hardware and Software <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Charles Petzold
-- Creative Selection <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Ken Kocienda
+- Code: The Hidden Language of Computer Hardware and Software <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Charles Petzold
+- Creative Selection <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Ken Kocienda
 - How to Make Sense of Any Mess — Abby Covert
 
 ## Design / Product
@@ -62,10 +62,10 @@ permalink: /books/
 
 ## Economics / Money / Society
 
-- The Psychology of Money — Morgan Housel
+- The Psychology of Money <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Morgan Housel
 - Same as Ever — Morgan Housel
-- The Bitcoin Standard <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Saifedean Ammous
-- The Sovereign Individual <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — James Dale Davidson & William Rees-Mogg
+- The Bitcoin Standard <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Saifedean Ammous
+- The Sovereign Individual <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — James Dale Davidson & William Rees-Mogg
 - The Network State — Balaji Srinivasan
 - Poor Economics — Abhijit Banerjee & Esther Duflo
 - Freakonomics — Steven Levitt & Stephen J. Dubner
@@ -76,17 +76,17 @@ permalink: /books/
 
 ## Psychology / Self
 
-- 12 Rules for Life <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Jordan Peterson
+- 12 Rules for Life <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Jordan Peterson
 - How to Be Yourself — Ellen Hendriksen
 - The Monk who sold his Ferrari
 
 ## Fiction
 
-- A Thousand Splendid Suns <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Khaled Hosseini
-- The Shadow of the Wind <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Carlos Ruiz Zafón
+- A Thousand Splendid Suns <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Khaled Hosseini
+- The Shadow of the Wind <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Carlos Ruiz Zafón
 - Siddhartha — Hermann Hesse
 - Angels & Demons — Dan Brown
 - The Da Vinci Code — Dan Brown
-- Origin <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Dan Brown
+- Origin <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Dan Brown
 
 <p style="color:var(--muted);font-size:.85em;margin-top:2rem;"><span style="color:var(--link);font-size:.95em" aria-hidden="true">★</span> Essential reading</p>
