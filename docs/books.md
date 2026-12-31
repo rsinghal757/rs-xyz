@@ -64,8 +64,8 @@ permalink: /books/
 
 - The Psychology of Money — Morgan Housel
 - Same as Ever — Morgan Housel
-- The Bitcoin Standard — Saifedean Ammous
-- The Sovereign Individual — James Dale Davidson & William Rees-Mogg
+- The Bitcoin Standard <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Saifedean Ammous
+- The Sovereign Individual <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — James Dale Davidson & William Rees-Mogg
 - The Network State — Balaji Srinivasan
 - Poor Economics — Abhijit Banerjee & Esther Duflo
 - Freakonomics — Steven Levitt & Stephen J. Dubner
