@@ -12,9 +12,9 @@ permalink: /books/
 
 ## Philosophy / Thinking / Reality
 
-- The Beginning of Infinity — David Deutsch
-- The Fabric of Reality — David Deutsch
-- Physics and Philosophy — Werner Heisenberg
+- The Beginning of Infinity <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — David Deutsch
+- The Fabric of Reality <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — David Deutsch
+- Physics and Philosophy <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Werner Heisenberg
 - The Problems of Philosophy — Bertrand Russell
 - The Conquest of Happiness — Bertrand Russell
 - The Pig That Wants to Be Eaten — Julian Baggini
@@ -23,15 +23,15 @@ permalink: /books/
 
 - A Brief History of Time — Stephen Hawking
 - Something Deeply Hidden — Sean Carroll
-- The Science of Can and Can’t — Chiara Marletto
+- The Science of Can and Can’t <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Chiara Marletto
 - Love and Math — Edward Frenkel
 - Portals to a New Reality: Five Experiments to Unlock the Future of Physics — Vlatko Vedral
 - Bold Conjectures, Volume II: Essays Across Physics — Conjecture Institute
 
 ## Programming / Computing / Engineering
 
-- Code: The Hidden Language of Computer Hardware and Software — Charles Petzold
-- Creative Selection — Ken Kocienda
+- Code: The Hidden Language of Computer Hardware and Software <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Charles Petzold
+- Creative Selection <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Ken Kocienda
 - How to Make Sense of Any Mess — Abby Covert
 
 ## Design / Product
