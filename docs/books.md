@@ -1,0 +1,83 @@
+---
+layout: default
+title: Books
+permalink: /books/
+---
+
+## Philosophy / Thinking / Reality
+
+- The Beginning of Infinity — David Deutsch
+- The Fabric of Reality — David Deutsch
+- Physics and Philosophy — Werner Heisenberg
+- The Problems of Philosophy — Bertrand Russell
+- The Conquest of Happiness — Bertrand Russell
+- The Pig That Wants to Be Eaten — Julian Baggini
+- Thinking in Systems (partial) — Donella Meadows
+
+## Physics / Science / Math
+
+- A Brief History of Time — Stephen Hawking
+- Something Deeply Hidden — Sean Carroll
+- The Science of Can and Can’t — Chiara Marletto
+- Love and Math — Edward Frenkel
+- Portals to a New Reality — Vlatko Vedral
+
+## Programming / Computing / Engineering
+
+- Code: The Hidden Language of Computer Hardware and Software — Charles Petzold
+- Creative Selection — Ken Kocienda
+- How to Make Sense of Any Mess — Abby Covert
+
+## Design / Product
+
+- Sprint — Jake Knapp
+
+## AI / ML / Statistics
+
+- An Introduction to Statistical Learning — Gareth James et al.
+- Applied Predictive Modeling (partial) — Max Kuhn
+- Think Stats (partial) — Allen B. Downey
+- Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow — Aurélien Géron
+- Python Machine Learning — Sebastian Raschka
+- Deep Learning — Ian Goodfellow, Yoshua Bengio, Aaron Courville
+- Reinforcement Learning: An Introduction — Richard Sutton & Andrew Barto
+
+## Startups / Business / Building
+
+- Zero to One — Peter Thiel
+- The Hard Thing About Hard Things — Ben Horowitz
+- The Lean Startup — Eric Ries
+- The Startup Playbook — Sam Altman
+- The Art of the Start — Guy Kawasaki
+- The Minimalist Entrepreneur — Sahil Lavingia
+- The Mom Test — Rob Fitzpatrick
+- The Practice — Seth Godin
+- The 4-Hour Workweek — Timothy Ferriss
+- The Almanack of Naval Ravikant — Eric Jorgenson
+- Essays — Paul Graham
+
+## Economics / Money / Society
+
+- The Psychology of Money — Morgan Housel
+- Same as Ever — Morgan Housel
+- The Bitcoin Standard — Saifedean Ammous
+- The Sovereign Individual — James Dale Davidson & William Rees-Mogg
+- Poor Economics — Abhijit Banerjee & Esther Duflo
+- Freakonomics — Steven Levitt & Stephen J. Dubner
+- One Up On Wall Street — Peter Lynch
+- Beating the Street — Peter Lynch
+
+## Psychology / Self
+
+- 12 Rules for Life — Jordan Peterson
+- How to Be Yourself — Ellen Hendriksen
+- The Monk who sold his Ferrari
+
+## Fiction
+
+- A Thousand Splendid Suns — Khaled Hosseini
+- The Shadow of the Wind — Carlos Ruiz Zafón
+- Siddhartha — Hermann Hesse
+- Angels & Demons — Dan Brown
+- The Da Vinci Code — Dan Brown
+- Origin — Dan Brown
