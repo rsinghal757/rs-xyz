@@ -1,0 +1,10 @@
+title: Rohit Singhal
+description: Writing about software, design, and things I find interesting.
+markdown: kramdown
+permalink: /posts/:title/
+plugins:
+  - jekyll-feed
+feed:
+  path: index.xml
+exclude:
+  - README.md
