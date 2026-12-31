@@ -12,7 +12,6 @@ permalink: /books/
 - The Problems of Philosophy — Bertrand Russell
 - The Conquest of Happiness — Bertrand Russell
 - The Pig That Wants to Be Eaten — Julian Baggini
-- Thinking in Systems (partial) — Donella Meadows
 
 ## Physics / Science / Math
 
@@ -36,8 +35,6 @@ permalink: /books/
 ## AI / ML / Statistics
 
 - An Introduction to Statistical Learning — Gareth James et al.
-- Applied Predictive Modeling (partial) — Max Kuhn
-- Think Stats (partial) — Allen B. Downey
 - Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow — Aurélien Géron
 - Python Machine Learning — Sebastian Raschka
 - Deep Learning — Ian Goodfellow, Yoshua Bengio, Aaron Courville
