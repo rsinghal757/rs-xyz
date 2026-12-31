@@ -34,7 +34,6 @@ I'm also translating David Deutsch's The Beginning of Infinity into Hindi. It's 
 If you'd like to discuss something I've written, or just talk about something interesting, feel free to [email me](mailto:rsinghal757@gmail.com).
 
 <section aria-label="Photo gallery" class="about-gallery">
-  <h2>Gallery</h2>
   <div class="gallery-grid">
     <a href="{{ '/assets/gallery/06.webp' | relative_url }}"><img src="{{ '/assets/gallery/06.webp' | relative_url }}" width="720" height="1280" alt="View from a train through green hills" loading="lazy" decoding="async"></a>
     <a href="{{ '/assets/gallery/01.webp' | relative_url }}"><img src="{{ '/assets/gallery/01.webp' | relative_url }}" width="1402" height="1122" alt="Three Whew product design concepts" loading="lazy" decoding="async"></a>
