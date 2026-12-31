@@ -20,7 +20,7 @@ permalink: /books/
 - Something Deeply Hidden — Sean Carroll
 - The Science of Can and Can’t — Chiara Marletto
 - Love and Math — Edward Frenkel
-- Portals to a New Reality — Vlatko Vedral
+- Portals to a New Reality: Five Experiments to Unlock the Future of Physics — Vlatko Vedral
 
 ## Programming / Computing / Engineering
 
