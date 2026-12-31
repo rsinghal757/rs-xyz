@@ -30,3 +30,5 @@ I run Perigee, an independent software design and engineering studio. I work wit
 I'm also translating David Deutsch's The Beginning of Infinity into Hindi. It's a book I deeply admire.
 
 [GitHub](https://github.com/rsinghal757) · [LinkedIn](https://www.linkedin.com/in/rsinghal757/) · [Twitter](https://x.com/eigenbro) · [RSS]({{ '/index.xml' | relative_url }})
+
+If you'd like to discuss something I've written, or just talk about something interesting, feel free to [email me](mailto:rsinghal757@gmail.com).
