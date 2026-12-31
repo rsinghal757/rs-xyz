@@ -6,7 +6,8 @@ body { max-width: 44rem; margin: 0; padding: 0 1.5rem 5rem; font-family: system-
 header { position: relative; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem; border-bottom: 1px solid transparent; padding: 1.1rem 0; margin-bottom: 3rem; }
 header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); box-shadow: 0 0 0 100vmax var(--line); clip-path: inset(0 -100vmax); pointer-events: none; }
 a { color: var(--link); text-underline-offset: .2em; }
-.name { color: var(--ink); font-weight: 650; text-decoration: none; letter-spacing: -.025em; }
+.name { color: var(--ink); font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .95rem; font-weight: 650; text-decoration: none; letter-spacing: -.035em; white-space: nowrap; }
+.name-prefix { color: var(--link); }
 nav { display: flex; gap: 1rem; font-size: .9rem; }
 nav a { color: var(--muted); text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: underline; }
