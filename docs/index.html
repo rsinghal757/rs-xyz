@@ -1,9 +1,12 @@
 ---
 layout: default
 ---
-<h1>Writing</h1>
+<section aria-label="About Rohit">
+  <p>I'm Rohit. For money and fun, I do software design and engineering.</p>
+  <p><a href="https://github.com/rsinghal757">GitHub</a> · <a href="https://www.linkedin.com/in/rsinghal757/">LinkedIn</a></p>
+</section>
 {% if site.posts.size > 0 %}
-<ul class="post-list">
+<ul class="post-list" aria-label="Writing">
   {% for post in site.posts %}
   <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time></li>
   {% endfor %}
