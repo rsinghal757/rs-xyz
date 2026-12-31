@@ -48,7 +48,7 @@ permalink: /books/
 
 ## Startups / Business / Building
 
-- Zero to One — Peter Thiel
+- Zero to One <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Essential reading">★</span> — Peter Thiel
 - The Hard Thing About Hard Things — Ben Horowitz
 - The Lean Startup — Eric Ries
 - The Startup Playbook — Sam Altman
