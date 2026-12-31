@@ -88,3 +88,5 @@ permalink: /books/
 - Angels & Demons — Dan Brown
 - The Da Vinci Code — Dan Brown
 - Origin <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Dan Brown
+
+<p style="color:var(--muted);font-size:.85em;margin-top:2rem;"><span style="color:var(--link);font-size:.95em" aria-hidden="true">★</span> Essential reading</p>
