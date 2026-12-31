@@ -60,6 +60,7 @@ permalink: /books/
 - Same as Ever — Morgan Housel
 - The Bitcoin Standard — Saifedean Ammous
 - The Sovereign Individual — James Dale Davidson & William Rees-Mogg
+- The Network State — Balaji Srinivasan
 - Poor Economics — Abhijit Banerjee & Esther Duflo
 - Freakonomics — Steven Levitt & Stephen J. Dubner
 - Sapiens: A Brief History of Humankind — Yuval Noah Harari
