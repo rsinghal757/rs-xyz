@@ -34,3 +34,11 @@ blockquote { border-left: 2px solid var(--line); margin-left: 0; padding-left: 1
 .essay-body figcaption { color: var(--muted); text-align: center; font-size: .85rem; margin-top: .6rem; }
 .essay-body hr { border: none; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .essay-body .video-link { display: block; padding: 1rem; border: 1px solid var(--line); text-align: center; }
+
+/* The About page gallery retains the original photo proportions. */
+.about-gallery { margin-top: 3rem; }
+.gallery-grid { column-count: 3; column-gap: .65rem; }
+.gallery-grid a { display: block; break-inside: avoid; margin-bottom: .65rem; text-decoration: none; }
+.gallery-grid img { display: block; width: 100%; height: auto; }
+.gallery-grid a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (max-width: 560px) { .gallery-grid { column-count: 2; column-gap: .5rem; } .gallery-grid a { margin-bottom: .5rem; } }
