@@ -7,7 +7,7 @@ I'm Rohit. For money and fun, I do software design and engineering. I'm based in
 
 I run Perigee, an independent software design and engineering studio. I work with companies on their products and build a few of my own. I'm particularly interested in computers, AI, physics and rockets.
 
-Away from work and physics, I enjoy chess, watching Test cricket, books, and music.
+I like things that reward patience: a good game of chess, five days of Test cricket, and music that gets better with every listen.
 
 ## Work
 
