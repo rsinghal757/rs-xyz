@@ -62,6 +62,8 @@ permalink: /books/
 - The Sovereign Individual — James Dale Davidson & William Rees-Mogg
 - Poor Economics — Abhijit Banerjee & Esther Duflo
 - Freakonomics — Steven Levitt & Stephen J. Dubner
+- Sapiens: A Brief History of Humankind — Yuval Noah Harari
+- Homo Deus: A Brief History of Tomorrow — Yuval Noah Harari
 - One Up On Wall Street — Peter Lynch
 - Beating the Street — Peter Lynch
 
