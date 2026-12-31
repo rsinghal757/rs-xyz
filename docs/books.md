@@ -82,9 +82,9 @@ permalink: /books/
 
 ## Fiction
 
-- A Thousand Splendid Suns — Khaled Hosseini
-- The Shadow of the Wind — Carlos Ruiz Zafón
+- A Thousand Splendid Suns <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Khaled Hosseini
+- The Shadow of the Wind <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Carlos Ruiz Zafón
 - Siddhartha — Hermann Hesse
 - Angels & Demons — Dan Brown
 - The Da Vinci Code — Dan Brown
-- Origin — Dan Brown
+- Origin <span class="book-star" style="color:var(--link);font-size:.85em" role="img" aria-label="Recommended">★</span> — Dan Brown
