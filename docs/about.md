@@ -18,6 +18,7 @@ I run Perigee, an independent software design and engineering studio. I work wit
 
 ## Things I've built
 
+- [The Other Door](https://the-other-door-quantum.rsinghal757.chatgpt.site) — A multiverse puzzle-platformer inspired by quantum mechanics.
 - [GizzMail](https://gizzmail.com/) — A private feed for your thoughts, notes and AI conversations.
 - [BabyARC](https://github.com/rsinghal757/babyARC) — A small abstraction and reasoning dataset inspired by ARC.
 - Reader-1 — A Raspberry Pi-powered e-ink reader.
