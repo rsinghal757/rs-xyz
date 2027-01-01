@@ -1,11 +1,11 @@
 import * as audio from './audio-engine.js';
-import {sceneFromHash,hashFromScene} from './route.js';
+import {sceneFromHash,playableSceneFromHash,hashFromScene} from './route.js';
 // Only the persistent top-level document creates an AudioContext.
 window.otherDoorAudio=audio;
 const frame=document.getElementById('world');
 let loading=false;
 window.otherDoorSetScene=url=>{const hash=hashFromScene(url);if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)};
-function navigate(){loading=true;frame.src=sceneFromHash(location.hash)}
+function navigate(){loading=true;const requested=sceneFromHash(location.hash),allowed=playableSceneFromHash(location.hash);if(requested!==allowed)history.replaceState(null,'',location.pathname+location.search+'#map');frame.src=allowed}
 frame.addEventListener('load',()=>{
  try{
   const url=frame.contentWindow.location.href;if(url==='about:blank')return;
