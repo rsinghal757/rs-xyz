@@ -5,9 +5,9 @@ permalink: /about/
 ---
 I'm Rohit. For money and fun, I do software design and engineering. I'm based in Gurgaon, India, and graduated from Indian Institute of Technology Roorkee in 2020 with a B.Tech in Industrial Engineering.
 
-I run Perigee, an independent software design and engineering studio. I work with companies on their products and build a few of my own. I'm particularly interested in computers, AI, physics and rockets.
+I run Perigee, an independent software design and engineering studio. I work with companies on their products and build a few of my own. For the past two years, I've used this work to fund my independent research into Everettian quantum mechanics and constructor theory.
 
-I like things that reward patience: a good game of chess, five days of Test cricket, and music that gets better with every listen.
+I'm particularly interested in computers, AI, physics and rockets. I like things that reward patience: a good game of chess, five days of Test cricket, and music that gets better with every listen.
 
 ## Work
 
