@@ -1,9 +1,10 @@
+import {TouchInput} from './touch-input.js';
 import {journeyHint,paintHint} from './hints.js';
 import {paths,joins,lane,journeyStart,journeyAdvance,diagnostic,selectJourney,journeys} from './journey-physics.js';
 import {drawJourney} from './journey-render.js';
 import {readPad,edges} from './controller.js';
 import {unlockAudio,toggleMute,audioState,sound} from './audio.js';
-const $=id=>document.getElementById(id),canvas=$('view'),c=canvas.getContext('2d'),held=new Set(),touch=new Set();
+const $=id=>document.getElementById(id),canvas=$('view'),c=canvas.getContext('2d'),held=new Set(),touch=new TouchInput();
 import {markLevel,levelURL,journeySaveKey,levelNumber,nextLevelId,nextChapterLabel,isLevelUnlocked} from './campaign.js';
 const raw=Number(new URLSearchParams(location.search).get('level')),level=Number.isInteger(raw)&&raw>=11&&raw<=50?raw:11,route=selectJourney(level-11),saveKey=journeySaveKey(level);
 let state=journeyStart(),history=[],mode='menu',anim=null,cam=1.5,lastMove=0,chosen=0,prevPad=readPad(null),seenPad=false,W=innerWidth,H=innerHeight,dpr=1;
@@ -54,8 +55,12 @@ addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.ke
  if(mode==='game'&&['a','d','ArrowLeft','ArrowRight'].includes(k))
   pending={dir:k==='a'||k==='ArrowLeft'?-1:1,jump:held.has(' ')||held.has('w')||held.has('ArrowUp')};
  if(k==='Escape'){if(mode==='game'||mode==='paused')pause();else if(mode==='help')show('paused');else resetTitle()}if(k==='z')undo();if(k==='r'&&mode==='game')start()});
-addEventListener('keyup',e=>held.delete(e.key.length===1?e.key.toLowerCase():e.key));addEventListener('blur',()=>{held.clear();touch.clear();pending=null});
-for(const btn of document.querySelectorAll('[data-dir],#hop')){const k=btn.dataset.dir||'jump';btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);touch.add(k);if(k!=='jump')pending={dir:k==='left'?-1:1,jump:touch.has('jump')};btn.classList.add('active')});for(const ev of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(ev,()=>{touch.delete(k);btn.classList.remove('active')})}
+addEventListener('keyup',e=>held.delete(e.key.length===1?e.key.toLowerCase():e.key));addEventListener('blur',()=>{held.clear();touch.clear();pending=null});document.addEventListener('visibilitychange',()=>{if(document.hidden){held.clear();touch.clear();pending=null}});
+touch.bind(document.querySelectorAll('[data-dir],#hop'),key=>{
+ if(key!=='jump'){pending={dir:key==='left'?-1:1,jump:touch.has('jump')};return}
+ const dir=[...touch].reverse().find(k=>k!=='jump');
+ if(dir)pending={dir:dir==='left'?-1:1,jump:true};else if(pending)pending.jump=true;
+},key=>{if(key!=='jump'&&pending?.dir===(key==='left'?-1:1)&&!touch.has(key))pending=null});
 function move(dir,jump,now){
  if(anim||now<lastMove||state.done||state.failed)return;
  pending=null;lastMove=now+100;const old=state,result=journeyAdvance(state,dir,jump);

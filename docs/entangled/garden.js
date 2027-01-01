@@ -1,3 +1,4 @@
+import {TouchInput} from './touch-input.js';
 import {classicHint,paintHint} from './hints.js';
 import {markLevel,levelURL,levelNumber,progress as campaignProgress,isLevelUnlocked} from './campaign.js';
 import {rooms,start,advance,canOpen,docked} from './garden-physics.js';
@@ -5,7 +6,7 @@ import {drawGarden} from './garden-render.js';
 import {readPad,edges} from './controller.js';
 import {unlockAudio,toggleMute,audioState,sound} from './audio.js';
 const $=id=>document.getElementById(id);
-const canvas=$('view'),c=canvas.getContext('2d'),held=new Set(),touch=new Set();
+const canvas=$('view'),c=canvas.getContext('2d'),held=new Set(),touch=new TouchInput();
 const romans=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 let w=innerWidth,h=innerHeight,dpr=1,mode='menu',room=0,state=start(rooms[0]),from=state.p,to=state.p,animation=null,open=false,finishAt=0,lastMove=0,chosen=0,prevPad=readPad(null),padSeen=false,history=[],passageOrigin='menu';
 const saveKey='glass-garden-campaign-1';
@@ -50,8 +51,12 @@ $('undo').onclick=()=>{unlockAudio();undo()};
 const direction={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
 addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;if(direction[key]||key===' '||key==='Escape'){e.preventDefault()}held.add(key);if(e.repeat)return;if(mode==='game'&&direction[key])pending={dir:direction[key],jump:held.has(' ')};if(key==='Escape'){if(mode==='game'||mode==='paused')pause();else if(mode==='help')viewMode('paused');else if(mode==='passages')viewMode(passageOrigin);else if(mode==='success')title()}if(key==='h'&&mode==='game')viewMode('help');if(key==='r'&&mode==='game')setup(room);if(key==='z'&&mode==='game')undo()});
 addEventListener('keyup',e=>held.delete(e.key.length===1?e.key.toLowerCase():e.key));
-addEventListener('blur',()=>{held.clear();touch.clear();pending=null});
-for(const btn of document.querySelectorAll('[data-dir],#hop')){const k=btn.dataset.dir||'jump';btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);touch.add(k);if(k!=='jump')pending={dir:k,jump:touch.has('jump')};btn.classList.add('active')});for(const ev of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(ev,()=>{touch.delete(k);btn.classList.remove('active')})}
+addEventListener('blur',()=>{held.clear();touch.clear();pending=null});document.addEventListener('visibilitychange',()=>{if(document.hidden){held.clear();touch.clear();pending=null}});
+touch.bind(document.querySelectorAll('[data-dir],#hop'),key=>{
+ if(key!=='jump'){pending={dir:key,jump:touch.has('jump')};return}
+ const dir=[...touch].reverse().find(k=>k!=='jump');
+ if(dir)pending={dir,jump:true};else if(pending)pending.jump=true;
+},key=>{if(key!=='jump'&&pending?.dir===key&&!touch.has(key))pending=null});
 function move(dir,jump,now){
  if(open||animation||now<lastMove)return;
  pending=null;const next=advance(rooms[room],state,dir,jump);lastMove=now+110;
