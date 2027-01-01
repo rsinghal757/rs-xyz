@@ -3,7 +3,7 @@ layout: default
 title: About
 permalink: /about/
 ---
-I'm Rohit. For money and fun, I do software design and engineering. I'm based in Gurgaon and graduated from Indian Institute of Technology Roorkee in 2020 with a B.Tech in Industrial Engineering.
+I'm Rohit. For money and fun, I do software design and engineering. I'm based in Gurgaon, India, and graduated from Indian Institute of Technology Roorkee in 2020 with a B.Tech in Industrial Engineering.
 
 I run Perigee, an independent software design and engineering studio. I work with companies on their products and build a few of my own. I'm particularly interested in computers, AI, physics and rockets.
 
