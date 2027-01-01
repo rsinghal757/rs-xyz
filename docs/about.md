@@ -11,12 +11,12 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 
 ## Work
 
-- 2024–present · **Independent** — Worked with 64Facets, HackerEarth, BiteSpeed, IKAG, Predis and others. Started Perigee in 2026.
-- 2022–24 · **BiteSpeed** — Product designer. Worked on multichannel marketing software for e-commerce brands.
-- 2021 · **Classplus** — Associate product manager.
-- 2020–21 · **Wells Fargo** — Machine learning engineer. Built monitoring systems for transaction classification models.
-- 2019 · **General Electric** — Research intern. Worked on physics-informed machine learning for predictive maintenance of aircraft engines.
-- 2018 · **Netomi** — Machine learning intern. Built interpretable intent classification models for chatbots.
+- **Independent** · 2024–present — Worked with 64Facets, HackerEarth, BiteSpeed, IKAG, Predis and others. Started Perigee in 2026.
+- **[BiteSpeed](https://www.bitespeed.co/)** · 2022–24 — Product designer. Worked on multichannel marketing software for e-commerce brands.
+- **[Classplus](https://classplusapp.com/)** · 2021 — Associate product manager.
+- **[Wells Fargo](https://www.wellsfargo.com/)** · 2020–21 — Machine learning engineer. Built monitoring systems for transaction classification models.
+- **[General Electric](https://www.ge.com/)** · 2019 — Research intern. Worked on physics-informed machine learning for predictive maintenance of aircraft engines.
+- **[Netomi](https://www.netomi.com/)** · 2018 — Machine learning intern. Built interpretable intent classification models for chatbots.
 
 ## Things I've built
 
