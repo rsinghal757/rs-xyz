@@ -15,7 +15,7 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 - **[BiteSpeed](https://www.bitespeed.co/)** · 2022–24 — Product designer. Worked on multichannel marketing software for e-commerce brands.
 - **[Classplus](https://classplusapp.com/)** · 2021 — Associate product manager.
 - **Wells Fargo** · 2020–21 — Machine learning engineer. Built monitoring systems for transaction classification models.
-- **[General Electric](https://www.ge.com/)** · 2019 — Research intern. Worked on physics-informed machine learning for predictive maintenance of aircraft engines.
+- **General Electric** · 2019 — Research intern. Worked on physics-informed machine learning for predictive maintenance of aircraft engines.
 - **[Netomi](https://www.netomi.com/)** · 2018 — Machine learning intern. Built interpretable intent classification models for chatbots.
 
 ## Things I've built
