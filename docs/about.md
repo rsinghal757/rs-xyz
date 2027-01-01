@@ -13,7 +13,7 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 
 - **Independent** · 2024–present — Worked with 64Facets, HackerEarth, BiteSpeed, IKAG, Predis and others. Started Perigee in 2026.
 
-  Other ongoing projects that I build and maintain:
+  Selected projects that I build and maintain:
 
   - [GizzMail](https://gizzmail.com/) — A private feed for your thoughts, notes and AI conversations.
   - [Entangled]({{ '/entangled/' | relative_url }}) — A multiverse puzzle-platformer inspired by quantum mechanics.
