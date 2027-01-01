@@ -2,3 +2,78 @@
 
 .cover h1.entangled-name{font-size:clamp(52px,8vw,112px);line-height:.96;color:#fff0cc;letter-spacing:-.06em}
 @media(max-width:700px){.cover h1.entangled-name{font-size:clamp(48px,11.5vw,80px)}}
+
+/* Center the existing title and menu without changing its visual style. */
+.title-screen{align-items:center;justify-content:center}
+.cover{width:min(100%,560px);text-align:center}
+.chapter-tag{justify-content:center}
+.main-menu{width:100%;max-width:310px;margin-inline:auto}
+.main-menu a,.main-menu button{position:relative;justify-content:center;text-align:center;padding-inline:64px}
+.main-menu a>svg,.main-menu small{position:absolute;right:14px}
+.main-menu a:hover,.main-menu button:hover{transform:translateY(-1px)}
+@media(max-width:700px){.title-screen{justify-content:center}.cover{width:100%}.main-menu{max-width:310px}}
+
+/* Two sides of the same world with a quiet, readable menu area. */
+.title-screen{padding-block:64px}
+.art{background-position:center center}
+.shade{background:radial-gradient(ellipse 37% 50% at 50% 51%,#112631e0 0%,#1126319c 47%,transparent 100%),linear-gradient(0deg,#152b3766,transparent 25%)}
+.title-screen footer{justify-content:flex-end;color:#9eada6;font-size:10px}
+.dust i{left:18%;top:21%}
+.dust i:nth-child(2){left:28%;top:66%}
+.dust i:nth-child(3){left:83%;top:38%}
+.dust i:nth-child(4){left:73%;top:71%}
+.dust i:nth-child(5){left:78%;top:13%}
+@media(max-width:700px){.title-screen{padding-block:52px}.art{background-image:url('./title-art-portrait.svg');background-position:center center;background-size:cover}.shade{background:radial-gradient(ellipse 77% 36% at 50% 51%,#112631ed 0%,#112631a8 55%,transparent 100%),linear-gradient(0deg,#152b3744,transparent 25%)}.title-screen footer{display:none}}
+@media(max-height:640px) and (min-width:701px){.title-screen{padding-block:36px}}
+
+/* Quiet tactile feedback for mouse and keyboard navigation. */
+.main-menu a:focus-visible,.main-menu button:focus-visible{background:#b5c6a92b;transform:translateY(-1px)}
+.main-menu .primary:focus-visible{background:#f7dba8}
+.main-menu a:active,.main-menu button:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){.main-menu a:hover,.main-menu button:hover,.main-menu a:focus-visible,.main-menu button:focus-visible,.main-menu a:active,.main-menu button:active{transform:none}}
+
+/* The current gamepad/keyboard choice is visible regardless of pointer history. */
+.main-menu .nav-focus{outline:2px solid #ffdf94;outline-offset:3px;background:#b5c6a92b}
+.main-menu .primary.nav-focus{background:#f7dba8}
+dialog .nav-focus{outline:2px solid #ffdf94;outline-offset:3px}
+
+/* A short visual introduction, using the game's original traveller artwork. */
+#help{width:min(760px,calc(100% - 32px));padding:22px 24px}
+#help .help-head{margin-bottom:16px}
+.guide-defs{position:absolute;pointer-events:none}
+.guide-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide-step{min-width:0;background:#20353a;border:1px solid #a1b6a12c;border-radius:6px;overflow:hidden}
+.guide-scene{display:block;width:100%;height:auto;aspect-ratio:240/126;background:linear-gradient(160deg,#172c36,#3e5d60)}
+.guide-copy{padding:12px 13px 15px}
+.guide-copy h3{font:22px Georgia,serif;color:#f4e7c6;margin:0 0 6px}
+#help .guide-copy p{font-size:14px;color:#cfdbce;line-height:1.45;margin:0}
+.guide-trace{stroke:#e6c58d;stroke-width:1.5;stroke-linecap:round;opacity:.7}
+.guide-controls{margin:17px 0;display:grid;gap:8px;border-top:1px solid #a1b6a12c;padding-top:13px}
+.guide-controls>div{display:grid;grid-template-columns:85px 1fr;gap:9px;align-items:baseline}
+.guide-controls strong{color:#e6c58d;font-size:12px;font-weight:650}
+.guide-controls span{font-size:13px;color:#cfdbce;line-height:1.4}
+.guide-anim{transform-origin:0 0}
+.split-in,.join-top,.join-bottom{opacity:.3}
+#help[open] .move-actor{animation:guide-move 4.1s ease-in-out both}
+#help[open] .split-in{animation:guide-split-in 4.1s ease-in-out both}
+#help[open] .split-top{animation:guide-split-top 4.1s ease-in-out both}
+#help[open] .split-bottom{animation:guide-split-bottom 4.1s ease-in-out both}
+#help[open] .join-top{animation:guide-join-top 4.1s ease-in-out both}
+#help[open] .join-bottom{animation:guide-join-bottom 4.1s ease-in-out both}
+#help[open] .join-out{animation:guide-join-out 4.1s ease-in-out both}
+@keyframes guide-move{0%,8%{transform:translate(-145px,0)}28%{transform:translate(-100px,0)}43%{transform:translate(-70px,-32px)}58%{transform:translate(-38px,0)}80%,100%{transform:translate(0,0)}}
+@keyframes guide-split-in{0%,8%{transform:translate(0,0);opacity:1}32%{transform:translate(60px,0);opacity:1}39%,96%{transform:translate(60px,0);opacity:0}100%{opacity:.3;transform:translate(0,0)}}
+@keyframes guide-split-top{0%,30%{transform:translate(-98px,27px);opacity:0}40%{transform:translate(-98px,27px);opacity:1}53%{transform:translate(-60px,0);opacity:1}80%,100%{transform:translate(0,0);opacity:1}}
+@keyframes guide-split-bottom{0%,30%{transform:translate(-98px,-25px);opacity:0}40%{transform:translate(-98px,-25px);opacity:1}53%{transform:translate(-60px,0);opacity:1}80%,100%{transform:translate(0,0);opacity:1}}
+@keyframes guide-join-top{0%,8%{transform:translate(0,0);opacity:1}27%{transform:translate(55px,0);opacity:1}43%{transform:translate(101px,25px);opacity:1}48%,96%{opacity:0;transform:translate(101px,25px)}100%{opacity:.3;transform:translate(0,0)}}
+@keyframes guide-join-bottom{0%,8%{transform:translate(0,0);opacity:1}27%{transform:translate(55px,0);opacity:1}43%{transform:translate(101px,-27px);opacity:1}48%,96%{opacity:0;transform:translate(101px,-27px)}100%{opacity:.3;transform:translate(0,0)}}
+@keyframes guide-join-out{0%,43%{transform:translate(-55px,0);opacity:0}48%{transform:translate(-55px,0);opacity:1}80%,100%{transform:translate(0,0);opacity:1}}
+@media(max-width:600px){#help{padding:16px;width:min(460px,calc(100% - 24px));max-height:90svh}#help .help-head{margin-bottom:11px}.guide-steps{grid-template-columns:1fr;gap:8px}.guide-step{display:grid;grid-template-columns:minmax(100px,42%) 1fr;align-items:center}.guide-scene{height:100%;object-fit:contain;aspect-ratio:auto;min-height:80px}.guide-copy{padding:9px 11px}.guide-copy h3{font-size:20px;margin-bottom:4px}#help .guide-copy p{font-size:13px}.guide-controls{margin:12px 0;gap:5px}.guide-controls>div{grid-template-columns:70px 1fr;gap:6px}.guide-controls span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#help[open] .guide-anim{animation:none}}
+
+/* Keep the title stack clear of the eclipse, including short screens. */
+.title-screen{padding-block:calc(64px + clamp(24px,7vh,64px)) 48px}
+@media(max-width:700px){.title-screen{padding-block:calc(52px + clamp(20px,6vh,48px)) 40px}}
+@media(max-height:640px) and (min-width:701px){.title-screen{padding-block:76px 32px}}
+
+.main-menu{margin-block-start:clamp(24px,4vh,38px)}

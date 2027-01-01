@@ -53,6 +53,7 @@ export function toggleMute(){muted=!muted;if(!muted&&!ac)unlockAudio();try{local
 export function sound(name){if(!ac||ac.state!=='running'||muted)return;let t=ac.currentTime+.006;
  switch(name){
  case 'click':tone(84,t,.065,.075,'triangle');tone(77,t+.035,.08,.04,'sine');break;
+ case 'menu-hover':tone(79,t,.075,.024,'sine',fx,.004);break;
  case 'step':tone(37,t,.09,.04,'triangle',fx,.004,28);break;
  case 'jump':tone(57,t,.23,.12,'triangle',fx,.009,73);tone(84,t+.06,.13,.035,'sine');break;
  case 'split':tone(52,t,.65,.1,'sine',fx,.04,64);tone(76,t+.08,.7,.065,'triangle');break;

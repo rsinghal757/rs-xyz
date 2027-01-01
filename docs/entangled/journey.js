@@ -4,7 +4,7 @@ import {drawJourney} from './journey-render.js';
 import {readPad,edges} from './controller.js';
 import {unlockAudio,toggleMute,audioState,sound} from './audio.js';
 const $=id=>document.getElementById(id),canvas=$('view'),c=canvas.getContext('2d'),held=new Set(),touch=new Set();
-import {markLevel,levelURL,journeySaveKey,levelNumber,nextLevelId,nextChapterLabel} from './campaign.js';
+import {markLevel,levelURL,journeySaveKey,levelNumber,nextLevelId,nextChapterLabel,isLevelUnlocked} from './campaign.js';
 const raw=Number(new URLSearchParams(location.search).get('level')),level=Number.isInteger(raw)&&raw>=11&&raw<=50?raw:11,route=selectJourney(level-11),saveKey=journeySaveKey(level);
 let state=journeyStart(),history=[],mode='menu',anim=null,cam=1.5,lastMove=0,chosen=0,prevPad=readPad(null),seenPad=false,W=innerWidth,H=innerHeight,dpr=1;
 import {resumeJourney} from './replay.js';
@@ -35,6 +35,7 @@ function updateHud(message=''){
  $('counter').textContent=state.moves+(state.moves===1?' move':' moves');
 }
 function start(saved=null){
+ if(!isLevelUnlocked(level)){location.href='./map.html';return}
  state=saved?.state||journeyStart();history=saved?.history||[];trace=saved?.trace||'';
  anim=null;pending=null;cam=state.players[0]?.x||0;
  lastMove=performance.now()+90;held.clear();touch.clear();show('game');updateHud();markLevel(level);save();
@@ -115,4 +116,4 @@ function frame(now){
  c.setTransform(dpr,0,0,dpr,0,0);drawJourney(c,W,H,view,now/1000,cam,{open:state.done,openProgress:state.done?1:0});
  requestAnimationFrame(frame);
 }
-$('finishTitle').textContent='The door opens.';$('finishText').textContent=(route.loss?'The required doors are open. ':'All your paths have rejoined. ')+'Level '+levelNumber(level)+' complete.';start(readSave());requestAnimationFrame(frame);
+$('finishTitle').textContent='The door opens.';$('finishText').textContent=(route.loss?'The required doors are open. ':'All your paths have rejoined. ')+'Level '+levelNumber(level)+' complete.';if(isLevelUnlocked(level)){start(readSave());requestAnimationFrame(frame)}else location.replace('./map.html');
