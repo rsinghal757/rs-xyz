@@ -26,9 +26,9 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 
 - **Wells Fargo** · 2020–21 — Machine learning engineer. Built monitoring systems for transaction classification models.
 
-- **General Electric** · 2019 — Research intern. Worked on physics-informed machine learning for predictive maintenance of aircraft engines.
+- **General Electric** · Summer 2019 — Research intern. Worked on physics-informed machine learning for predictive maintenance of aircraft engines.
 
-- **[Netomi](https://www.netomi.com/)** · 2018 — Machine learning intern. Built interpretable intent classification models for chatbots.
+- **[Netomi](https://www.netomi.com/)** · Summer 2018 — Machine learning intern. Built interpretable intent classification models for chatbots.
 
 [GitHub](https://github.com/rsinghal757) · [LinkedIn](https://www.linkedin.com/in/rsinghal757/) · [Twitter](https://x.com/0xrohitsinghal) · [RSS]({{ '/index.xml' | relative_url }})
 
