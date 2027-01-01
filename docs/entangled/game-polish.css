@@ -30,3 +30,8 @@
 
 #hud .objective{white-space:normal;overflow-wrap:break-word}
 .title h1.entangled-name{font-size:clamp(48px,8vw,104px);line-height:1}
+
+/* Independent touch pointers; prevent browser panning/zooming on game controls. */
+html,body{overscroll-behavior:none}
+.touch,.dpad,.touch button,#hop{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dpad button.active,.hop.active{background:#c7bf89;color:#1d322b}
