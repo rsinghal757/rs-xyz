@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "0xRohitSinghal",
+  "short_name": "0xRohit",
+  "description": "Writing, books, and projects by Rohit Singhal.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Writing",
+      "url": "./"
+    },
+    {
+      "name": "Entangled",
+      "url": "entangled/"
+    },
+    {
+      "name": "DH Simulator",
+      "url": "dh-sim/"
+    }
+  ]
+}
