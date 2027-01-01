@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Quantum Lab · Perigee</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%3E%3Cg%20transform%3D%22rotate%28-37%2022%2022%29%22%20stroke%3D%22%239d7cf5%22%20stroke-width%3D%223%22%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2221%22%20ry%3D%229%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2210%22%20ry%3D%2219%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%224.2%22%20fill%3D%22%239d7cf5%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%229%22%20r%3D%223.7%22%20fill%3D%22%239d7cf5%22%2F%3E%3C%2Fsvg%3E">
+<style>:root{
+  color-scheme:light;
+  --bg:#f8f9fc;
+  --panel:#ffffff;
+  --line:#dfe2ec;
+  --dim:#596279;
+  --text:#191d2e;
+  --ink:#374159;
+  --accent:#6038d3;
+  --accent-ink:#5425b7;
+  --accent-hover:#4d24b5;
+  --inverse:#ffffff;
+  --hover:#f0f2f8;
+  --control:#ffffff;
+  --border:#c9cfdd;
+  --border-hover:#878fa5;
+  --danger-bg:#ffeaec;
+  --danger:#a6223d;
+  --gold:#894900;
+  --blue:#1752b2;
+  --pink:#9e1c66;
+  --mint:#006455;
+  --lilac:#6233c7;
+  --paper:#fafbfe;
+  --grid:#d9ddea;
+  --wire:#7e879e;
+  --selected:#eee9ff;
+  --selected-line:#c3affc;
+  --slot-line:#7354cc;
+  --slot-hover:#e1d6ff;
+  --target:#f4f0ff;
+  --track:#d9deeb;
+  --status:#098263;
+  --backdrop:#1a1c363d;
+  --header-height:60px;--circuit-toolbar-height:45px;--transport-height:44px;--footer-height:24px;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--pad:clamp(15px,1.6vw,30px)}
+body.dark{
+  color-scheme:dark;
+  --bg:#101116;
+  --panel:#15161c;
+  --line:#2b2d36;
+  --dim:#9da1b0;
+  --text:#ececf2;
+  --ink:#c1c4d0;
+  --accent:#b69aff;
+  --accent-ink:#c8adff;
+  --accent-hover:#c9b6ff;
+  --inverse:#191328;
+  --hover:#23252e;
+  --control:#1c1e26;
+  --border:#363842;
+  --border-hover:#545867;
+  --danger-bg:#452531;
+  --danger:#ffa1a8;
+  --gold:#ffd17b;
+  --blue:#83b6ff;
+  --pink:#f29ad7;
+  --mint:#67dfc5;
+  --lilac:#b697ff;
+  --paper:#0e0f14;
+  --grid:#292b35;
+  --wire:#6d7185;
+  --selected:#2e2642;
+  --selected-line:#564579;
+  --slot-line:#957acb;
+  --slot-hover:#493575;
+  --target:#211b33;
+  --track:#3c3e4b;
+  --status:#69dbb0;
+  --backdrop:#07090dbc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template-rows:var(--header-height) 1fr var(--footer-height);height:100dvh;min-height:685px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:1px solid transparent;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-weight:500;line-height:1.2;min-height:34px;padding:6px 11px;transition:background-color .15s,border-color .15s,color .15s,opacity .15s}
+button:hover:not(:disabled){background:var(--hover);color:var(--text)}
+button:disabled{opacity:.36;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button svg,svg{flex-shrink:0;vertical-align:middle}
+button.ib{min-height:30px;width:31px;padding:4px;color:var(--dim)}
+button.outline,.pick select,input:not([type=range]){background:var(--control);border:1px solid var(--border);border-radius:7px}
+button.outline:hover,.pick select:hover{border-color:var(--border-hover)}
+button.primary,.play{background:var(--accent);color:var(--inverse);min-height:36px;font-weight:600;padding-inline:16px}
+button.primary:hover:not(:disabled),.play:hover:not(:disabled){background:var(--accent-hover);color:var(--inverse)}
+button.danger{background:var(--danger-bg);color:var(--danger)}
+h1,h2,h3,p{margin:0}
+h1{font-size:20px;letter-spacing:-.65px;font-weight:630;white-space:nowrap}
+h2{font-size:16px;font-weight:580;letter-spacing:-.35px}
+h3{font-size:12px;font-weight:550;text-transform:uppercase;letter-spacing:1.18px;color:var(--dim)}
+header,nav,.toolrow,.toolbuttons,.panelTitle,.controls,.actions,.tabrow,.wiretools,footer,.placement{display:flex;align-items:center}
+header{background:var(--panel);padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.logo{color:var(--accent);margin-right:10px;width:36px}
+.by{margin-left:10px;align-self:center;color:var(--dim);white-space:nowrap;padding-top:4px;font-size:13px}
+.by b{font-weight:500;color:var(--ink)}
+nav{margin-left:auto;gap:12px}
+nav>button[data-action=guide]{color:var(--ink)}
+nav .outline{padding:9px 13px;gap:9px}
+.divider{display:block;width:1px;height:18px;background:var(--line);margin:0 7px}
+nav .divider{margin:0 6px 0 0;height:22px}
+#workspace{display:grid;grid-template-columns:clamp(228px,18vw,280px) 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:auto}
+.panelTitle,.toolrow{min-height:57px;padding:0 var(--pad);flex-shrink:0;gap:2px}
+.panelTitle .ib:last-child,.panelTitle .pick:last-child{margin-left:auto}
+aside .panelTitle{min-height:var(--circuit-toolbar-height);border-bottom:1px solid var(--line);justify-content:space-between}
+aside .panelTitle .ib{margin-right:-6px}
+.groups{padding:0 var(--pad)}
+.group{margin-top:clamp(19px,3.4vh,38px)}
+.group h3{margin-bottom:13px}
+.keys,.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.three{grid-template-columns:repeat(3,1fr)}
+.multi{grid-template-columns:1fr}
+.gold{--g:var(--gold)}.blue{--g:var(--blue)}.pink{--g:var(--pink)}.mint{--g:var(--mint)}.lilac{--g:var(--lilac)}
+button.key{display:block;color:var(--g);font-size:18px;font-weight:550;min-height:clamp(39px,5.2vh,52px);padding:5px 2px;border:1px solid color-mix(in srgb,var(--g) 34%,transparent);background:color-mix(in srgb,var(--g) 7%,var(--panel));cursor:grab}
+button.key:hover:not(:disabled),button.key[aria-pressed=true]{background:color-mix(in srgb,var(--g) 16%,var(--panel));border-color:var(--g);color:var(--g)}
+.key sub,.single sub{font-size:.68em;line-height:0;font-weight:500}
+.multi .key{display:flex;gap:10px;justify-content:flex-start;font-weight:500;font-size:14px;padding-inline:9px 12px}
+.multi small{margin-left:auto;font:12px var(--mono);opacity:1}
+#hint{padding:22px var(--pad);line-height:1.55;color:var(--dim);font-size:14px}
+#hint>svg{color:var(--ink);margin-bottom:9px}
+#hint strong{color:var(--accent)}
+#hint .outline,#hint strong+p{margin-top:8px}
+.libfoot{padding:12px var(--pad) 20px;margin-top:auto}
+.libfoot button{width:100%;min-height:38px}
+main{display:grid;grid-template-rows:minmax(340px,1.65fr) minmax(250px,1fr);min-width:0;min-height:0}
+#circuit{display:grid;grid-template-rows:var(--circuit-toolbar-height) 1fr var(--transport-height);min-height:0;min-width:0}
+.toolrow{min-height:var(--circuit-toolbar-height);border-bottom:1px solid var(--line);padding-left:calc(var(--pad) - 7px);min-width:0;background:var(--panel)}
+.toolrow>.ib{display:none}
+.cname{min-width:0;font-size:16px;padding:6px 7px;letter-spacing:-.25px;gap:12px}
+.cname strong{font-weight:550;overflow:hidden;text-overflow:ellipsis}
+.cname svg{color:var(--dim)}
+.toolbuttons{margin-left:auto;gap:4px}
+.toolbuttons .ib{color:var(--ink)}
+.trace-toggle{font:12px var(--mono);min-height:30px;padding:4px 7px;gap:5px;color:var(--ink)}
+.trace-toggle[aria-pressed=true]{background:var(--selected);color:var(--accent-ink);border-color:var(--selected-line)}
+.trace-toggle[aria-pressed=false]{color:var(--dim)}
+.zoom{font-size:13px;color:var(--ink);padding:3px;width:47px}
+.closed #workspace{grid-template-columns:1fr}
+.closed aside{display:none}
+.closed .toolrow>.ib{display:flex}
+#board{overflow:auto;position:relative;scrollbar-width:thin;background-color:var(--paper);scrollbar-color:var(--border-hover) transparent}
+#tracks{position:relative;user-select:none;background-image:radial-gradient(var(--grid) .85px,transparent 1px);background-size:19px 19px;background-position:center}
+.number,.slot,.node{position:absolute;transform:translate(-50%,-50%)}
+.number{color:var(--dim);font:12px var(--mono);min-height:24px;padding:4px 8px}
+.wire{position:absolute;width:100%;height:0;pointer-events:none}
+.rail{height:1px;position:absolute;right:27px;background:var(--wire)}
+.wireStart{position:absolute;left:18px;display:flex;align-items:center;transform:translateY(-50%);gap:4px;pointer-events:auto}
+.qlabel,.ket{font:16px var(--mono);padding:4px 6px}
+.qlabel{color:var(--ink)}
+.active .qlabel{color:var(--accent-ink);background:var(--selected)}
+.ket{color:var(--ink)}
+.init-label{font-size:12px;gap:3px;border:1px solid var(--line);padding:4px 6px;background:var(--panel)}
+.slot{height:var(--row);width:var(--pitch);padding:0;border:0}
+.slot span{display:none;align-items:center;justify-content:center;color:var(--accent-ink);font-size:20px;background:var(--selected);width:var(--size);height:var(--size);border:1px dashed var(--slot-line);border-radius:7px}
+button.slot:hover:not(:disabled){background:none}
+.slot:hover span,.slot:focus-visible span,.slot.pending span,.slot.over span{display:flex}
+.placing .slot span{display:flex;opacity:.42}
+.placing .slot:hover span,.placing .slot.pending span,.placing .slot.over span{opacity:1;background:var(--slot-hover)}
+.placing .op{pointer-events:none;opacity:.38}
+.boundary-label{position:absolute;transform:translate(-50%,-50%);font:11px var(--mono);color:var(--dim);white-space:nowrap;pointer-events:none}
+button.wire-descriptor{position:absolute;transform:translate(-50%,-50%);z-index:2;width:var(--descriptor-width);min-height:47px;padding:6px 7px;display:grid;gap:4px;background:var(--panel);border:1px solid var(--border);border-radius:6px;text-align:left;white-space:normal;line-height:1.3;font:12px/1.3 var(--mono)}
+button.wire-descriptor:hover:not(:disabled){border-color:var(--accent);background:var(--panel)}
+button.wire-descriptor.current-boundary{border-color:var(--accent);background:var(--selected)}
+.wire-eq{display:grid;grid-template-columns:32px minmax(0,1fr);gap:3px;align-items:start}
+.wire-eq b{font-size:12px;font-weight:650;white-space:nowrap}
+.wire-eq b sub{font-size:9px;line-height:0}
+.wire-eq > span{display:flex;flex-wrap:wrap;column-gap:4px;line-height:16px}
+.wire-eq .term{display:inline-block;white-space:nowrap;font-size:12px}
+.wire-eq small{font-size:10px;color:var(--dim);display:inline-block;white-space:nowrap}
+.placing .wire-descriptor{pointer-events:none;opacity:.7}
+.op{position:absolute;width:var(--size);min-height:0;padding:0;border:0;transform:translateX(-50%);cursor:grab;overflow:visible;z-index:1}
+.op:hover:not(:disabled){background:none;filter:brightness(1.04) drop-shadow(0 0 7px #beabff66)}
+.op:focus-visible .node{outline:2px solid var(--accent);outline-offset:4px}
+.node{left:50%;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.single{width:var(--size);height:var(--size);border-radius:7px;background:var(--g);color:var(--inverse);box-shadow:inset 0 1px 1px #ffffff52,0 2px 5px #1a214526;font-size:calc(var(--size)*.48);font-weight:600}
+.single small{position:absolute;top:calc(100% + 4px);color:var(--g);font:12px var(--mono)}
+.link{position:absolute;top:0;bottom:0;width:2.5px;background:var(--g);left:50%;transform:translateX(-50%)}
+.dot{background:var(--g);width:14px;height:14px;border-radius:100%}
+.target{border:2.5px solid var(--g);border-radius:50%;width:calc(var(--size)*.84);height:calc(var(--size)*.84);background:var(--target)}
+.target:before,.target:after{content:"";width:100%;height:2.5px;background:var(--g);position:absolute}
+.target:after{transform:rotate(90deg)}
+.swap{color:var(--g);font:38px/1 var(--mono);background:var(--paper);height:23px}
+.future{opacity:.49}
+#cursor{position:absolute;top:31px;width:1px;background:var(--accent);box-shadow:0 0 8px #9169fe77;pointer-events:none}
+#cursor b{position:absolute;top:-9px;left:-6px;width:13px;height:15px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);border-radius:3px}
+#cursor:after{content:'';position:absolute;inset:0 auto 0 1px;width:15px;background:linear-gradient(90deg,#bda1ff13,transparent)}
+.wiretools{position:absolute;bottom:8px;left:15px}
+.wiretools button{font-size:13px;color:var(--ink);padding:4px 7px}
+.wiretools .ib{opacity:0}
+.wiretools:hover .ib,.wiretools .ib:focus-visible{opacity:1}
+#transport{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;border-top:1px solid var(--line);padding:0 var(--pad);background:var(--panel);color:var(--dim);font-size:13px}
+.count i{font-style:normal;margin:0 5px}
+.step{text-align:right;font-variant-numeric:tabular-nums}
+.step b{color:var(--text);font-weight:500;margin:0 2px}
+.controls{gap:10px}
+.controls .ib{color:var(--ink)}
+.play{border-radius:50%;width:35px;min-height:35px;padding:4px;display:grid;place-items:center}
+.placement{justify-content:center;gap:10px;grid-column:1/-1;color:var(--accent)}
+#instruments{display:grid;grid-template-columns:29% 39% 32%;min-height:0;min-width:0;border-top:1px solid var(--line);background:var(--panel)}
+#instruments section{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto}
+#instruments section+section{border-left:1px solid var(--line)}
+.expanded main{grid-template-rows:1fr}
+.expanded #instruments{display:none}
+.pick{position:relative;display:inline-flex}
+.pick select{padding:6px 30px 6px 12px;appearance:none;font:14px var(--mono);min-height:32px;outline-offset:2px}
+.pick svg{pointer-events:none;position:absolute;right:9px;align-self:center;color:var(--ink)}
+#initial .pick{margin-left:auto}
+ .initial-body{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:13px;margin:0 var(--pad);padding:5px 0 16px;min-width:0}
+.init-note{color:var(--dim);font-size:12px}
+.initial-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.initial-op{display:grid;justify-items:center;gap:10px;padding:10px 4px;background:var(--paper);border:1px solid var(--line);border-radius:6px;font:14px var(--mono)}
+.initial-op sub{font-size:.72em;line-height:0}
+.local-matrix{display:grid;grid-template-columns:repeat(2,minmax(19px,1fr));gap:6px 12px;padding:5px 9px;border-left:1.5px solid var(--dim);border-right:1.5px solid var(--dim);border-radius:3px;min-width:58px;text-align:center;color:var(--text);font:13px var(--mono)}
+.initial-body .actions{margin-top:auto;gap:6px;flex-wrap:wrap}
+.initial-body .actions button{flex:1;min-height:31px;padding:5px 7px;font-size:12px}
+.matrix-action{margin:6px 0 10px;min-height:29px;font-size:12px}
+.matrix-scroll{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:5px}
+.full-matrix{border-collapse:collapse;min-width:100%;font:12px var(--mono);white-space:nowrap;text-align:center}
+.full-matrix td,.full-matrix th{border:1px solid var(--line);padding:7px;color:var(--text)}
+.full-matrix th{background:var(--paper);color:var(--dim);font-weight:600}
+.full-matrix thead th{position:sticky;top:0}
+.full-matrix tbody th{position:sticky;left:0}
+.pX{color:var(--blue)}.pY{color:var(--pink)}.pZ{color:var(--mint)}.pI{color:var(--dim)}
+.tabrow{margin:3px var(--pad) 0;gap:5px;overflow-x:auto}
+.tabrow button{min-height:30px;font:15px var(--mono);color:var(--dim);padding:5px 14px}
+.tabrow .chosen{background:var(--selected);color:var(--accent-ink);border:1px solid var(--selected-line)}
+.equations,.gameBody{flex:1;display:flex;flex-direction:column;margin:0 var(--pad);padding:9px 0 18px}
+.eq{flex:1;display:grid;grid-template-columns:27px 14px 1fr;justify-items:start;padding:8px 0;text-align:left;white-space:normal;font:14px/1.85 var(--mono);min-height:44px;gap:6px;border-radius:0;color:var(--text)}
+.eq+.eq{border-top:1px solid var(--line)}
+.eq b{font:italic 21px Georgia,serif}
+.eq b sub{font-size:14px;line-height:0}
+.eq i{font-style:normal;color:var(--dim)}
+.eq>span{display:block}
+.term{white-space:nowrap}
+.term span{font-weight:550}.term sub,.init-label sub{font-size:.72em;line-height:0}
+.gameBody{padding:3px 0 22px;justify-content:space-between;gap:10px}
+.payout,.price{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:15px}
+.payout b{color:var(--text);font-weight:600}
+.payout .pick,.price output{margin-left:auto}
+.payout select{color:var(--accent-ink)}
+.price{margin-top:8px}
+.price output{font:600 18px var(--mono);color:var(--accent-ink)}
+.price small{font:14px var(--mono)}
+.slide input{display:block;appearance:none;height:5px;border-radius:10px;background:linear-gradient(to right,var(--accent) var(--bid),var(--track) var(--bid));width:100%;margin:6px 0 12px;cursor:pointer}
+.slide input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:100%;background:var(--accent);box-shadow:0 0 0 4px #bc9bff1a}
+.slide input::-moz-range-thumb{width:15px;height:15px;border-radius:100%;background:var(--accent)}
+.slide>div{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--dim)}
+.wide{width:100%;min-height:39px!important}
+.results{display:flex;gap:20px;color:var(--dim)}
+.results strong{display:block;color:var(--accent-ink);font:19px var(--mono);margin-top:4px}
+.compare{color:var(--ink)}
+.actions{gap:8px;flex-wrap:wrap}
+.actions button{flex:auto}
+.gameBody .actions button{padding:7px;font-size:13px}
+footer{border-top:1px solid var(--line);background:var(--bg);padding:0 var(--pad);color:var(--dim);font-size:10px;gap:5px}
+footer span{display:flex;align-items:center;gap:5px}
+footer .divider{height:9px}
+footer span i{width:6px;height:6px;background:var(--status);border-radius:50%}
+.autosave{margin-left:auto}
+dialog{border:1px solid var(--border);border-radius:15px;background:var(--panel);color:var(--text);box-shadow:0 20px 80px #18183833;padding:0;width:min(468px,95vw);max-height:84dvh}
+dialog.wideDialog{width:min(630px,95vw)}
+dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(4px)}
+dialog .panelTitle{justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);padding:4px 16px 4px 23px;z-index:2}
+dialog h2{font-size:18px}
+.content{padding:20px 23px 24px}
+.content p{font-size:16px;color:var(--ink);line-height:1.58;margin:0 0 15px}
+.content p:last-child{margin-bottom:0}
+.content h3{font-size:16px;color:var(--text);letter-spacing:-.3px;text-transform:none;margin:16px 0 6px}
+.content h3:first-child{margin-top:0}
+.content a{color:var(--accent)}
+.option{width:100%;justify-content:flex-start;text-align:left;padding:12px 9px;gap:15px;white-space:normal}
+.option strong{font-size:16px;font-weight:550}
+.option small{display:block;color:var(--dim);margin-top:5px;font-weight:400;line-height:1.4;font-size:14px}
+.option code{margin-left:auto;color:var(--accent)}
+.option+.option{border-top:1px solid var(--line)}
+.import{margin:15px 0 0;width:100%}
+.quick{grid-template-columns:repeat(4,1fr)}
+form label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+input:not([type=range]){padding:9px 10px;min-width:0}
+form label input{width:110px}
+form .actions,.content>.actions{margin-top:22px}
+#rename{display:flex;gap:10px}
+#rename input{flex:1}
+.fullEq,.math{white-space:normal;padding:14px;border-radius:8px;font:15px/1.9 var(--mono);background:var(--bg);margin:10px 0;overflow-wrap:anywhere}
+.bright{color:var(--accent-ink)}
+.prob{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:10px;font:14px var(--mono);padding:8px 0;align-items:center;border-top:1px solid var(--line)}
+.prob.header{font:14px -apple-system,sans-serif;color:var(--dim)}
+.prob span{position:relative;padding:3px 0}
+.prob span:last-child{text-align:right}
+.prob span i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--accent) 15%,transparent);border-radius:4px;pointer-events:none}
+#toast{position:fixed;bottom:44px;left:50%;transform:translate(-50%,8px);padding:10px 16px;background:var(--text);color:var(--panel);border-radius:8px;opacity:0;pointer-events:none;transition:.15s;z-index:50;box-shadow:0 4px 20px #21194422}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-height:800px){
+ body{--header-height:54px;--circuit-toolbar-height:42px;--transport-height:42px;--footer-height:22px;grid-template-rows:var(--header-height) 1fr var(--footer-height)}
+ #circuit{grid-template-rows:var(--circuit-toolbar-height) 1fr var(--transport-height)}
+ .panelTitle{min-height:50px}.group{margin-top:19px}.group h3{margin-bottom:10px}
+ #hint{padding-block:16px;font-size:13px}.libfoot{padding-block:5px 12px}
+ .gameBody,.equations{padding-bottom:14px}.eq{font-size:13px;padding-block:5px}
+ #coords{padding-block:6px 12px}
+}
+@media(max-width:1240px){
+ :root{--pad:16px}
+ #workspace{grid-template-columns:211px 1fr}
+ .eq{font-size:13px;gap:4px}.payout,.price{font-size:14px}
+ .pick select{padding-left:8px;padding-right:24px}
+ .panelTitle h2{font-size:15px}
+ .keys{gap:7px}
+ #coords{font-size:12px}
+}
+@media(max-width:1080px){
+ #workspace{grid-template-columns:182px 1fr}
+ :root{--pad:12px}
+ .multi small{display:none}
+ .keys{gap:5px}
+ button.key{min-height:37px;font-size:16px}
+ .multi .key{font-size:14px}
+ #instruments{grid-template-columns:29% 38% 33%}
+ #initial .pick select{font-size:12px}
+ .eq{font-size:12px}.tabrow button{padding-inline:9px}
+ .payout{flex-wrap:wrap}
+ .toolbuttons{gap:1px}
+ .gameBody{gap:8px}
+}
+@media(max-width:940px){
+ #workspace{grid-template-columns:1fr}
+ aside{display:none;position:fixed;top:var(--header-height);bottom:0;left:0;z-index:6;width:230px;box-shadow:10px 10px 40px #18183824}
+ .libOpen aside{display:flex}
+ .toolrow>.ib{display:flex}
+ .by{display:none}
+}
+@media(max-width:760px){
+ :root{--pad:16px}
+ body{height:auto;min-height:100dvh;display:block}
+ body{--header-height:53px;--circuit-toolbar-height:42px;--transport-height:42px}
+ header{height:var(--header-height)}.logo{width:30px;margin-right:6px}h1{font-size:17px}
+ nav{gap:6px}nav button,nav .outline,nav .primary{padding:6px;min-width:32px}nav span,nav .divider,nav .outline svg+span+svg{display:none}
+ main{display:block}
+ #circuit{height:405px;grid-template-rows:auto 1fr var(--transport-height)}
+ .expanded #circuit{height:calc(100dvh - var(--header-height) - var(--footer-height))}
+ .toolrow{padding:4px 9px;flex-wrap:wrap;min-height:var(--circuit-toolbar-height)}
+ .toolbuttons{gap:0}.cname{font-size:14px;max-width:calc(100% - 400px)}
+ .wireStart{left:6px;gap:0}
+ .wiretools .ib{opacity:1}
+ .count{display:none}#transport{grid-template-columns:1fr auto}.controls{gap:5px}
+ #instruments{grid-template-columns:1fr 1fr}
+ #instruments section+section{border-top:1px solid var(--line)}
+ #bets{grid-column:1/-1;min-height:263px}
+ #coords{font-size:13px}
+ #initial,.equations{min-height:235px}
+ .equations{min-height:175px}
+
+ footer{height:var(--footer-height)}.eq{font-size:14px}
+ .panelTitle{min-height:52px}
+ #initial .pick select{font-size:14px}
+ .group{margin-top:19px}
+ .payout,.price{font-size:15px}
+}
+@media(max-width:580px){
+ #instruments{display:flex;flex-direction:column}
+ #instruments section+section{border-left:none}
+ .toolbuttons{width:100%;justify-content:space-evenly;margin-top:2px}
+ .cname{max-width:calc(100% - 45px)}
+ .toolbuttons .ib{min-height:26px}
+ .trace-toggle{min-height:26px;padding:3px 5px;gap:3px;font-size:11px}
+ .toolbuttons .divider{margin:0 3px}
+ #circuit{height:421px}
+ .tabrow button{padding-inline:13px}
+ .eq{min-height:48px}
+ .autosave{font-size:10px}
+ footer .divider,footer span:nth-child(3){display:none}
+ .gameBody{min-height:220px}
+ .content{padding:16px}
+ .prob{font-size:12px;gap:5px}
+}
+
+.content p.error{color:var(--danger);margin-top:12px}
+@media (max-height:740px) and (min-width:941px){#hint>svg{display:none}.group{margin-top:16px}#hint{padding-block:12px}.keys{gap:6px}.libfoot button{min-height:34px}}
+@media (min-width:761px) and (max-width:990px){.panelTitle{padding-inline:10px}.panelTitle h2{font-size:14px}.eq{grid-template-columns:22px 12px 1fr}.payout{font-size:13px}.controls{gap:5px}}
+@media (max-width:940px) and (min-width:761px){.libOpen #library{top:0}}
+@media (max-width:940px){.wiretools .ib{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:360px){:root{--pad:10px}nav{gap:2px}nav .ib,nav button,nav .outline,nav .primary{min-width:29px;padding-inline:4px}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <g transform="rotate(-37 22 22)" stroke="currentColor" stroke-width="2.2">
+      <ellipse cx="22" cy="22" rx="21" ry="9"/><ellipse cx="22" cy="22" rx="10" ry="19"/>
+    </g>
+    <circle cx="22" cy="22" r="4.2" fill="var(--accent-ink)"/><circle cx="36" cy="9" r="3.7" fill="currentColor" stroke="var(--panel)" stroke-width="1.4"/>
+  </svg>
+  <h1>Quantum Lab</h1><span class="by">by <b>Perigee</b></span>
+  <nav id="nav"></nav>
+</header>
+<div id="workspace">
+  <aside id="library"></aside>
+  <main>
+    <section id="circuit">
+      <div class="toolrow" id="tools"></div>
+      <div id="board"><div id="tracks"></div></div>
+      <div id="transport"></div>
+    </section>
+    <div id="instruments">
+      <section id="initial"></section>
+      <section id="descriptors"></section>
+      <section id="bets"></section>
+    </div>
+  </main>
+</div>
+<footer id="status"></footer>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="upload" accept="application/json,.json" hidden>
+<script>
+'use strict';
+// A tiny dependency-free WebAssembly encoder for the Pauli-vector kernel.
+// apply(n, x, z, Re(c), Im(c)) adds c X^x Z^z |v> to the scratch vector at
+// byte 1024. The caller folds i^popcount(x & z) into c for the Y factors.
+// The reference and scratch vectors each hold at most 64 complex doubles.
+function makeKernel() {
+  const uint = n => n < 128 ? [n] : [(n & 127) | 128, ...uint(n >>> 7)];
+  const block = a => [...uint(a.length), ...a];
+  const get = k => [32,k], set = k => [33,k];
+  const c = n => [65,n], load = offset => [43,3,...uint(offset)], save = offset => [57,3,...uint(offset)];
+  const a = get(6), b = get(7), re = get(8), im = get(9), i = get(5);
+  const body = [
+    2,3,127,2,124, // three i32 locals and two f64s
+    3,64, // loop
+    ...i,...c(4),116,...set(6),
+    ...i,...get(1),115,...c(4),116,...set(7),
+    ...a,...load(0),...set(8), ...a,...load(8),...set(9),
+    ...i,...get(2),113,105,...c(1),113,4,64, // if parity(i & z)
+    ...re,154,...set(8), ...im,154,...set(9),11,
+    ...b,...b,...load(1024),...re,...get(3),162,...im,...get(4),162,161,160,...save(1024),
+    ...b,...b,...load(1032),...re,...get(4),162,...im,...get(3),162,160,160,...save(1032),
+    ...i,...c(1),106,34,5,...get(0),73,13,0,11,11
+  ];
+  const bytes = new Uint8Array([
+    0,97,115,109,1,0,0,0,
+    1,...block([1,96,5,127,127,127,124,124,0]),
+    3,...block([1,0]),
+    5,...block([1,0,1]),
+    7,...block([2,...block([109,101,109]),2,0,...block([97,112,112,108,121]),0,0]),
+    10,...block([1,...block(body)])
+  ]);
+  try { return new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports; }
+  catch {
+    // Some embedded webviews disallow Wasm under their content security policy.
+    const mem = {buffer:new ArrayBuffer(2048)}, v = new Float64Array(mem.buffer);
+    function apply(n,x,z,r,t) {
+      for (let i=0;i<n;i++) {
+        let sign=1;
+        for(let m=i&z;m;m&=m-1) sign=-sign;
+        const j=128+2*(i^x), a=v[2*i]*sign, b=v[2*i+1]*sign;
+        v[j]+=r*a-t*b; v[j+1]+=t*a+r*b;
+      }
+    }
+    return {mem,apply,fallback:true};
+  }
+}
+const kernel=makeKernel();
+
+// A Hermitian Pauli string is encoded as x | (z << n). Bit 0 is wire 1.
+const axes = ['I','X','Z','Y'];
+const order = [1,3,2];
+const clean = x => Math.abs(x)<1e-12 ? 0 : x;
+const rotations = {Rx:1,Ry:3,Rz:2,S:2,'S†':2,T:2,'T†':2};
+const fixed = {S:90,'S†':-90,T:45,'T†':-45};
+function axisAt(p,q,n) { return (p>>q & 1) | ((p>>(q+n)&1)<<1); }
+function encode(a,q,n) { return ((a&1)<<q) | ((a>>1)<<(q+n)); }
+function pauli(p,n) { return Array.from({length:n},(_,q)=>axes[axisAt(p,q,n)]).join(''); }
+function cx(p,a,b,n) {
+  const x=p>>a&1, t=p>>b&1, u=p>>(a+n)&1, z=p>>(b+n)&1;
+  return [p^(x<<b)^(z<<(a+n)), x && z && t===u ? -1:1];
+}
+// Compile one local conjugation into a sparse substitution table.
+function rule(g,n) {
+  const {k,w:[a,b]}=g, axis=rotations[k];
+  const angle=(fixed[k]??g.d??0)*Math.PI/180, co=clean(Math.cos(angle)), si=clean(Math.sin(angle));
+  const map=[];
+  for(let x=0;x<4;x++) for(let y=0;y<(b==null?1:4);y++) {
+    const p=encode(x,a,n)|(b==null?0:encode(y,b,n));
+    let out=p, sign=1, extra=0, scale=0;
+    if(k==='H') { out=encode([0,2,1,3][x],a,n); sign=x===3?-1:1; }
+    else if(k==='CX') [out,sign]=cx(p,a,b,n);
+    else if(k==='CZ') {
+      const h=v=>encode([0,2,1,3][v],b,n)^encode(v,b,n);
+      const [v,s]=cx(p^h(y),a,b,n), u=axisAt(v,b,n);
+      out=v^h(u); sign=s*(y===3?-1:1)*(u===3?-1:1);
+    } else if(k==='SWAP') out=encode(y,a,n)|encode(x,b,n);
+    else if(axis && x && axis!==x) {
+      sign=co; extra=encode(axis,a,n);
+      scale=si*([0,3,1,2][axis]===x?-1:1);
+    } else if(!axis && x && axes[x]!==k) sign=-1;
+    map[p]=[out^p,sign,extra,scale];
+  }
+  return {mask:encode(3,a,n)|(b==null?0:encode(3,b,n)),map};
+}
+function evolve(initial,rules) {
+  let terms=new Map([[initial,1]]);
+  for (const {mask,map} of rules) {
+    const next=new Map();
+    for(const [p,c] of terms) {
+      const [diff,s,d,t]=map[p&mask];
+      if(s) next.set(p^diff,(next.get(p^diff)||0)+s*c);
+      if(t) next.set(p^d,(next.get(p^d)||0)+t*c);
+    }
+    terms=next;
+  }
+  return [...terms].filter(([,c])=>Math.abs(c)>1e-13).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+}
+// A signed orthogonal Pauli pair specifies a consistent local Clifford frame.
+// Enumerate all 24 proper frames by conjugation, so no invalid pair can be set.
+const frameSequences=(()=>{
+ const found=new Map(),todo=[[]];
+ while(todo.length){
+   const seq=todo.shift(),rules=seq.slice().reverse().map(k=>rule({k,w:[0]},1));
+   const frame=[1,2].map(axis=>{const [[p,c]]=evolve(axis,rules);return (c<0?'-':'')+pauli(p,1)}).join(',');
+   if(found.has(frame))continue;
+   found.set(frame,seq);
+   for(const k of ['H','S','X'])todo.push([...seq,k]);
+ }
+ return found;
+})();
+function initialFrame(c,q){return c.frames?.[q]??(c.inputs[q]?'X,-Z':'X,Z')}
+function initialPreparation(c){
+ return Array.from({length:c.n},(_,q)=>frameSequences.get(initialFrame(c,q)).map(k=>({k,w:[q]}))).flat();
+}
+// Explicit matrix representation in top-wire-first computational basis order.
+function operatorMatrix(terms,n){
+ const size=1<<n,m=Array.from({length:size},()=>Array.from({length:size},()=>[0,0]));
+ const parity=k=>{let p=0;while(k){k&=k-1;p^=1}return p};
+ const pop=k=>{let count=0;while(k){k&=k-1;count++}return count};
+ const rev=v=>{let b=0;for(let j=0;j<n;j++)b=(b<<1)|((v>>j)&1);return b};
+ for(const [p,c] of terms){
+   const x=p&(size-1),z=p>>n,phase=pop(x&z)%4;
+   for(let col=0;col<size;col++){
+     const sign=parity(z&col)?-1:1,cell=m[rev(col^x)][rev(col)];
+     cell[phase%2]+=c*sign*(phase>=2?-1:1);
+   }
+ }
+ return m;
+}
+function analysis(circuit,step=circuit.gates.length) {
+  const {n,inputs,gates}=circuit;
+  const ops=initialPreparation(circuit).concat(gates.slice(0,step));
+  const rules=ops.reverse().map(g=>rule(g,n));
+  // U† P U for each output axis. The reference remains |00...0>.
+  const desc=Array.from({length:n},(_,q)=>order.map(axis=>evolve(encode(axis,q,n),rules)));
+  const bloch=desc.map(row=>row.map(terms=>clean(terms.reduce((sum,[p,c])=>sum+((p&((1<<n)-1))?0:c),0))));
+  return {n,desc,bloch};
+}
+function project(v,terms,n,bit) {
+  const buf=new Float64Array(kernel.mem.buffer), count=1<<n;
+  buf.set(v,0); buf.fill(0,128,128+2*count);
+  for(const [p,c] of terms) {
+    const x=p&(count-1), z=p>>n;
+    let phase=0;
+    for(let m=x&z;m;m&=m-1) phase++;
+    const t=c*(bit?-1:1)*(phase&2?-1:1);
+    kernel.apply(count,x,z,phase&1?0:t,phase&1?t:0);
+  }
+  return v.map((a,j)=>(a+buf[128+j])/2);
+}
+// Deutsch–Wallace valuation in linear utility units. Each ticket pays a
+// specified reward on the event, zero elsewhere. Compute <0|R|0> directly.
+// '*' means the reward is independent of the corresponding record.
+function gameValue(model,event,reward=100) {
+  const {n,desc}=model;
+  let v=new Float64Array(2<<n); v[0]=1;
+  for(let q=0;q<n;q++) if(event[q]!=='*') v=project(v,desc[q][2],n,Number(event[q]));
+  return Math.max(0,Math.min(reward,clean(v[0])*reward));
+}
+function outcomes(model) {
+  const rows=[];
+  function walk(v,s) {
+    if(s.length===model.n) { rows.push([s,Math.max(0,Math.min(1,clean(v[0])))]); return; }
+    const left=project(v,model.desc[s.length][2],model.n,0);
+    walk(left,s+'0'); walk(v.map((a,j)=>a-left[j]),s+'1');
+  }
+  const ref=new Float64Array(2<<model.n); ref[0]=1;
+  walk(ref,''); return rows;
+}
+
+const gates={
+ H:['Hadamard','Exchanges the X and Z descriptors and reverses Y.','gold'],
+ X:['Pauli X','Flips the bit and reverses the Y and Z axes.','blue'],
+ Y:['Pauli Y','Rotates by π around the Y axis.','blue'],
+ Z:['Pauli Z','Reverses the sign of the X and Y descriptors.','blue'],
+ S:['Phase','A quarter turn around the Z axis.','pink'],
+ 'S†':['Inverse phase','Undoes the S gate.','pink'],
+ T:['T gate','An eighth turn around the Z axis.','pink'],
+ 'T†':['Inverse T','Undoes the T gate.','pink'],
+ Rx:['X rotation','Rotates about X by an adjustable angle.','mint'],
+ Ry:['Y rotation','Rotates about Y by an adjustable angle.','mint'],
+ Rz:['Z rotation','Rotates about Z by an adjustable angle.','mint'],
+ CX:['Controlled X','Applies X to the target when the control is 1.','lilac'],
+ CZ:['Controlled Z','Reverses the phase of the joint 11 component.','lilac'],
+ SWAP:['Swap','Exchanges both qubits’ descriptors.','lilac']
+};
+const multi=k=>['CX','CZ','SWAP'].includes(k);
+const variable=k=>['Rx','Ry','Rz'].includes(k);
+const presets=[
+ ['Quantum teleportation',3,'Ry1:60 Rz1:45 H2 CX23 CX12 H1 CX23 CZ13','Follow the input from the first wire to the third.'],
+ ['Bell pair',2,'H1 CX12','Explore why two uncertain bits can agree perfectly.'],
+ ['GHZ state',3,'H1 CX12 CX23','Compare three records with a shared correlation.'],
+ ['Interference',1,'H1 T1 H1','Change a phase between two Hadamard gates.'],
+ ['Deutsch algorithm',2,'X2 H1 H2 CX12 H1','Try a balanced oracle, then remove it for a constant one.'],
+ ['Blank circuit',2,'','Start with two clean wires.']
+];
+function example(index) {
+  const [name,n,s]=presets[index];
+  return {name:index===5?'Untitled circuit':name, n, inputs:Array(n).fill(0),gates:s?s.split(' ').map(op=>{
+    const [,k,w,d]=op.match(/^([A-Za-z]+)(\d+)(?::(\d+))?$/);
+    return {k,w:[...w].map(x=>x-1),...(d?{d:+d}:{})};
+  }):[]};
+}
+function validate(c) {
+  if(!c || !Number.isInteger(c.n)||c.n<1||c.n>6||typeof c.name!=='string'||!c.name.trim()||c.name.length>64||
+    !Array.isArray(c.inputs)||c.inputs.length!==c.n||!c.inputs.every(i=>i===0||i===1)||
+    (c.frames!=null&&(!Array.isArray(c.frames)||c.frames.length!==c.n||!c.frames.every(f=>f===null||typeof f==='string'&&frameSequences.has(f))))||
+    !Array.isArray(c.gates)||c.gates.length>64||!c.gates.every(g=>g&&typeof g.k==='string'&&Object.hasOwn(gates,g.k)&&
+      Array.isArray(g.w)&&g.w.length===(multi(g.k)?2:1)&&new Set(g.w).size===g.w.length&&
+      g.w.every(i=>Number.isInteger(i)&&i>=0&&i<c.n)&&(!variable(g.k)||(Number.isFinite(g.d)&&Math.abs(g.d)<=3600)))) throw Error('Invalid circuit');
+  return {name:c.name,n:c.n,inputs:c.inputs,...(c.frames?{frames:c.frames.slice()}:{}),gates:c.gates.map(({k,w,d})=>({k,w,...(variable(k)?{d}:{})}))};
+}
+
+const paths={
+  moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+  book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
+  folder:'M3 18V6q0-2 2-2h5l2 3h8q1 0 1 2v9q0 2-2 2H5q-2 0-2-2Z',
+  down:'m6 9 6 6 6-6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+  upload:'M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  download:'M12 3v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  edit:'m4 16 12-12q2-2 4 0t0 4L8 20l-5 1 1-5Zm10-10 4 4',
+  undo:'M9 5 3 11l6 6M4 11h10q7 0 7 8',
+  redo:'m15 5 6 6-6 6m5-6H10q-7 0-7 8',
+  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+  shrink:'M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5',
+  back:'M6 5v14M18 5 9 12l9 7Z',next:'M18 5v14M6 5l9 7-9 7Z',
+  reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
+  play:'M6 4q0-1 1.5-.3l12 7.4q1.3.9 0 1.8l-12 7.4Q6 21 6 20Z',
+  pause:'M6 4h3v16H6zM15 4h3v16h-3z',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5m0-9v.3',
+  close:'m6 6 12 12M6 18 18 6',check:'m4 13 5 5L20 6',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  sidebar:'M3 4h18v16H3ZM10 4v16',
+  code:'m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',
+  file:'M5 3h9l5 5v13H5ZM14 3v5h5M9 13h6m-6 4h4',
+  pointer:'M4 3l16 9-7 1-3 7Z',
+  chart:'M4 20V9m8 11V4m8 16v-7',
+  layers:'m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+  circle:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12c0-5 20-5 20 0s-20 5-20 0M12 2v20',
+  copy:'M8 8h12v13H8ZM4 16V3h12',
+  coins:'M3 7a7 3 0 1 0 14 0 7 3 0 1 0-14 0M3 7v9c0 3 7 4 10 2M3 11c0 3 9 4 13 2l1-1V7M21 11v6c0 2-3 3-6 3',
+  gauge:'M4 18a10 10 0 1 1 16 0M12 14l5-6M12 13a1 1 0 1 0 .01 0',
+  end:'M5 6l7 6-7 6m8-12 7 6-7 6',
+  start:'m19 6-7 6 7 6m-8-12-7 6 7 6'
+};
+function icon(name,size=17) {
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="${['play','pause'].includes(name)?'currentColor':'none'}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+}
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const idx=n=>'₀₁₂₃₄₅₆'[n], qname=q=>'q'+idx(q+1);
+const fmt=(x,d=3)=>Number(x.toFixed(d)).toString().replace('-','−');
+const num=(x,d=3)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('-','−');
+const btn=(a,content,label='',cls='',disabled=false)=>`<button type="button" data-action="${a}" class="${cls}" ${label?'title="'+esc(label)+'" aria-label="'+esc(label)+'"':''} ${disabled?'disabled':''}>${content}</button>`;
+const ib=(a,i,title,dis=false,size=17)=>btn(a,icon(i,size),title,'ib',dis);
+const opts=(list,sel)=>list.map(([v,s])=>`<option value="${v}" ${String(sel)===String(v)?'selected':''}>${s}</option>`).join('');
+const pick=(id,items,value,label)=>`<div class="pick"><select id="${id}" aria-label="${label}">${opts(items,value)}</select>${icon('down',14)}</div>`;
+const div='<i class="divider"></i>', storageKey='perigee.quantum-lab.v1';
+const modal=$('#modal'), board=$('#board'), tracks=$('#tracks');
+const themeKey='perigee.quantum-lab.theme';
+let dark=false;
+try{dark=localStorage.getItem(themeKey)==='dark'}catch{}
+function applyTheme(){
+ document.body.classList.toggle('dark',dark);
+ $('meta[name="theme-color"]').content=dark?'#15161c':'#ffffff';
+}
+applyTheme();
+let circuit=example(0), cached=true;
+try{const raw=localStorage.getItem(storageKey);if(raw)circuit=validate(JSON.parse(raw))}catch{cached=false}
+let step=circuit.gates.length, focusQ=circuit.n-1, model=analysis(circuit), zoom=1;
+let selected='', pending=null, timer, historyBack=[], historyForward=[], toastTimer;
+let bid=50,revealed=false, eventBits=defaultEvent(), drop=null, pitch, origin;
+let traceCircuit=null, traceCache=[],traceLines=0,showTrace=false;
+function defaultEvent(){return '*'.repeat(focusQ)+'0'+'*'.repeat(circuit.n-focusQ-1)}
+function wires(){return Array.from({length:circuit.n},(_,i)=>[i,qname(i)])}
+function toast(s){if(modal.open){let err=modal.querySelector('.error');if(!err){err=document.createElement('p');err.className='error';modal.querySelector('.content').append(err)}err.textContent=s;return}const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2600)}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(circuit));cached=true}catch{cached=false}
+}
+function stop(){clearInterval(timer);timer=null}
+function deselect(){selected='';pending=null;drop=null}
+function applyChange(next,pos=next.gates.length,reset=false) {
+  historyBack.push([circuit,step]);if(historyBack.length>80)historyBack.shift();
+  historyForward=[];circuit=validate(next);if(reset){focusQ=circuit.n-1;zoom=1;board.scrollLeft=0;bid=50}
+  finish(pos);
+}
+function finish(pos){
+ stop();deselect();focusQ=Math.min(focusQ,circuit.n-1);eventBits=defaultEvent();save();go(pos,true);
+}
+function travel(from,to){if(from.length){to.push([circuit,step]);const [c,p]=from.pop();circuit=c;finish(p)}}
+function go(pos,scroll=true) {
+ step=Math.min(Math.max(pos,0),circuit.gates.length);
+ model=analysis(circuit,step);revealed=false;render();
+ if(scroll){
+   const x=origin+pitch*step;
+   if(x<board.scrollLeft+90)board.scrollLeft=Math.max(0,x-board.clientWidth*.55);
+   if(x>board.scrollLeft+board.clientWidth-35)board.scrollLeft=x-board.clientWidth+pitch;
+ }
+}
+function play(){
+ if(timer){stop();transport();return}
+ if(!circuit.gates.length)return;
+ if(step===circuit.gates.length)go(0);
+ timer=setInterval(()=>{if(step+1>=circuit.gates.length)stop();go(step+1)},1050);
+ transport();
+}
+function glyph(k){return variable(k)?'R<sub>'+k[1]+'</sub>':k}
+function symbol(k) {
+ const dot='<circle cx="12" cy="5" r="3" fill="currentColor" stroke="none"/>';
+ return `<svg width="24" height="26" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14"/>${k==='SWAP'?'<path d="m8 2 8 8m0-8-8 8m0 6 8 8m0-8-8 8"/>':dot+(k==='CZ'?'<circle cx="12" cy="20" r="3" fill="currentColor"/>':'<circle cx="12" cy="19" r="6"/><path d="M6 19h12m-6 0v6"/>')}</svg>`;
+}
+function library(){
+ const group=(name,keys,cls='')=>`<div class="group"><h3>${name}</h3><div class="keys ${cls}">${keys.map(k=>`<button data-gate="${k}" draggable="true" aria-pressed="${k===selected}" title="${gates[k][0]} · ${gates[k][1]}" class="key ${gates[k][2]}">${multi(k)?symbol(k)+'<span>'+gates[k][0]+'</span><small>'+k+'</small>':glyph(k)}</button>`).join('')}</div></div>`;
+ $('#library').innerHTML=`<div class="panelTitle"><h2>Gate library</h2>${ib('toggle','sidebar','Toggle gate library')}</div><div class="groups">${group('Single qubit',Object.keys(gates).slice(0,8))}${group('Rotations',['Rx','Ry','Rz'],'three')}${group('Multi-qubit',['CX','CZ','SWAP'],'multi')}</div>
+ <div id="hint">${selected?'<strong>'+gates[selected][0]+'</strong><p>'+gates[selected][1]+'</p>'+btn('cancel','Cancel','','outline'):icon('pointer',20)+'<p>Drag a gate onto a wire, or select a gate and click to place it.</p>'}</div>
+ <div class="libfoot">${btn('blank',icon('plus')+' New circuit','','outline')}</div>`;
+}
+function toolbar(){
+ $('#nav').innerHTML=ib('theme',dark?'sun':'moon',dark?'Switch to light mode':'Switch to dark mode',false,19)+btn('guide',icon('book')+'<span>Guide</span>','Lab guide')+div+btn('examples',icon('folder')+'<span>Examples</span>'+icon('down',14),'Examples','outline')+btn('export',icon('download')+'<span>Export</span>','Export circuit','primary');
+ $('#tools').innerHTML=ib('toggle','sidebar','Gate library')+btn('rename','<strong>'+esc(circuit.name)+'</strong>'+icon('edit',15),'Rename circuit','cname')+
+ `<div class="toolbuttons">${ib('undo','undo','Undo',!historyBack.length)}${ib('redo','redo','Redo',!historyForward.length)}${div}${ib('minus','minus','Zoom out',zoom<=.6)}${btn('zoom',Math.round(zoom*100)+'%','Reset zoom','zoom')}${ib('plus','plus','Zoom in',zoom>=1.6)}${div}<button type="button" class="trace-toggle" data-action="trace" aria-pressed="${showTrace}" title="${showTrace?'Hide':'Show'} wire descriptors" aria-label="${showTrace?'Hide':'Show'} wire descriptors">${icon('layers',16)}<span>Qx / Qz</span></button>${div}${ib('clear','trash','Clear gates',!circuit.gates.length)}${ib('expand',document.body.classList.contains('expanded')?'shrink':'expand','Toggle expanded circuit')}</div>`;
+}
+// At boundary i the input preparation and exactly i gates have acted.
+// Reuse the unaffected wire labels, and retain only display summaries for
+// earlier boundaries, not the potentially large operator expansions.
+function descriptorTrace(){
+ if(traceCircuit===circuit)return traceCache;
+ const {n,inputs,gates:ops}=circuit;
+ const rules=initialPreparation(circuit).reverse().map(g=>rule(g,n));
+ traceLines=0;
+ const describe=q=>{
+  let lines=0;
+  const pair=[1,2].map(axis=>{
+   const terms=evolve(encode(axis,q,n),rules);
+   lines+=terms.length;
+   return terms.map(([p,v],i)=>`<span class="term">${v<0?'−':i?'+':''}${pauliHTML(p)}</span>`).join('');
+  });
+  traceLines=Math.max(traceLines,lines);
+  return pair;
+ };
+ let row=Array.from({length:n},(_,q)=>describe(q));
+ const trace=[row];
+ for(const g of ops){
+   rules.unshift(rule(g,n));row=row.slice();
+   for(const q of g.w)row[q]=describe(q);
+   trace.push(row);
+ }
+ traceCircuit=circuit;traceCache=trace;return trace;
+}
+function diagram(){
+ const {n,gates:ops,inputs}=circuit;
+ const m=ops.length, bw=board.clientWidth, bh=board.clientHeight;
+ const trace=showTrace?descriptorTrace():null;
+ // Reserve one line per product, including its sign, on both axes.
+ const row=(showTrace?Math.max(96,traceLines*16+34,Math.min(114,(bh-82)/n)):Math.max(53,Math.min(94,(bh-82)/n)))*Math.max(1,zoom*.85);
+ pitch=showTrace?Math.max(n>3?245:202,Math.min(246,(bw-160)/Math.max(m+1,4))*zoom):Math.max(64,Math.min(118,(bw-160)/Math.max(m+1,8)))*zoom;
+ const cardWidth=Math.min(n>3?185:142,pitch-60);
+ origin=showTrace?(bw<550?106:125)+cardWidth/2+12:(bw<550?123:148);
+ const width=Math.max(bw,Math.ceil(origin+pitch*(m+1)+24)),height=Math.max(bh,Math.round(row*n+82));
+ const top=(height-row*n)/2-2, y=q=>top+(q+.5)*row, x=i=>origin+pitch*(i+.5);
+ const size=Math.min(46,Math.max(34,row*.57))*Math.max(.75,Math.min(1.15,zoom));
+ const style=(a,b)=>'style="left:'+a+'px;top:'+b+'px"';
+ tracks.style.cssText=`width:${width}px;height:${height}px;--size:${size}px;--pitch:${pitch}px;--row:${row}px;--descriptor-width:${cardWidth}px`;
+ let html='';
+
+ const labels=['Input',...(m?['Output']:[])];
+ if(showTrace)for(const [j,label] of labels.entries())html+=`<span class="boundary-label" ${style(origin+(j?m*pitch:0),15)}>${label}</span>`;
+ for(let i=0;i<m;i++){
+   html+=`<button class="number ${i>=step?'future':''}" data-action="jump:${i+1}" title="Step ${i+1}" ${style(x(i),22)}>${String(i+1).padStart(2,'0')}</button>`;
+ }
+ for(const [q,label] of wires()){
+    html+=`<div class="wire ${focusQ===q?'active':''}" ${style(0,y(q))}>
+    <div class="rail" style="left:${origin-22}px"></div>
+    <div class="wireStart">${btn('focus:'+q,label,'Inspect qubit '+(q+1),'qlabel')}${btn('input:'+q,initialFrame(circuit,q).split(',').map(a=>signedAxis(a,q)).join(' / '),'Edit initial descriptors for '+label,'ket init-label')}</div></div>`;
+    for(let i=0;i<=m;i++)html+=`<button class="slot ${pending?.q===q&&pending.i===i?'pending':''}" data-slot="${i},${q}" aria-label="Wire ${q+1}, insert at step ${i+1}" ${style(x(i),y(q))}><span>+</span></button>`;
+    if(showTrace)for(let i=0;i<=m;i++){
+      const [qx,qz]=trace[i][q];
+      const label='Inspect '+qname(q)+' Qx and Qz at '+(i===0?'input':'step '+i);
+      html+=`<button type="button" class="wire-descriptor ${i===step?'current-boundary':''}" data-boundary="${i},${q}" data-action="boundary:${i}:${q}" title="${label}" aria-label="${label}" ${style(origin+i*pitch,y(q))}><span class="wire-eq"><b class="pX">Q<sub>x</sub> =</b><span>${qx}</span></span><span class="wire-eq"><b class="pZ">Q<sub>z</sub> =</b><span>${qz}</span></span></button>`;
+    }
+ }
+ ops.forEach(({k,w,d},i)=>{
+   const a=y(w[0]), b=y(w[1]??w[0]), color=gates[k][2];
+   const node=(v,cls,content='')=>`<span class="node ${cls}" style="top:${v-Math.min(a,b)}px">${content}</span>`;
+   const mark=multi(k)?'<i class="link"></i>'+(k==='SWAP'?node(a,'swap','×')+node(b,'swap','×'):node(a,'dot')+node(b,k==='CX'?'target':'dot')):
+   node(a,'single','<span>'+glyph(k)+'</span>'+(variable(k)?'<small>'+fmt(d,2)+'°</small>':''));
+   html+=`<button class="op ${color} ${i>=step?'future':''}" draggable="true" data-op="${i}" title="${gates[k][0]} · Edit step ${i+1}" style="left:${x(i)}px;top:${Math.min(a,b)}px;height:${Math.max(1,Math.abs(a-b))}px">${mark}</button>`;
+ });
+ html+=`<div id="cursor" style="left:${origin+step*pitch}px;bottom:51px"><b></b></div><div class="wiretools">${btn('add',icon('plus',16)+' Add qubit','Add qubit','',n>=6)}${n>1?ib('remove','minus','Remove last qubit'):''}</div>`;
+ tracks.innerHTML=html;tracks.classList.toggle('placing',!!selected);
+}
+function transport(){
+ const end=circuit.gates.length;
+ $('#transport').innerHTML=selected?`<div class="placement">${pending?'Select the second wire for '+selected:'Choose a wire for '+selected}${btn('cancel','Cancel','','outline')}</div>`:
+ `<div class="count">${circuit.n} qubit${circuit.n===1?'':'s'} <i>·</i> ${end} gate${end===1?'':'s'}</div><div class="controls">${ib('start','reset','Rewind',step===0)}${ib('prev','back','Previous step',step===0)}${btn('play',icon(timer?'pause':'play',18),timer?'Pause':'Play circuit','play',!end)}${ib('next','next','Next step',step===end)}${ib('end','end','Last step',step===end)}</div><div class="step">Step <b>${step}</b> / ${end}</div>`;
+}
+function signedAxis(a,q){const k=a.at(-1);return `<span class="p${k}">${a.startsWith('-')?'−':''}${k}<sub>${q+1}</sub></span>`}
+function pauliHTML(p){const factors=[...pauli(p,circuit.n)].flatMap((l,q)=>l==='I'?[]:[signedAxis(l,q)]);return factors.join('')||'<span class="pI">I</span>'}
+function formula(terms,max=Infinity,d=3){
+ return terms.slice(0,max).map(([p,v],i)=>`<span class="term">${v<0?' − ':i?' + ':''}${Math.abs(Math.abs(v)-1)<1e-11?'':fmt(Math.abs(v),d)+' '}${pauliHTML(p)}</span>`).join('')+(terms.length>max?' <small>+'+(terms.length-max)+' terms</small>':'');
+}
+function complexCell([r,i]){
+ const a=Math.abs(r)<1e-10?0:r,b=Math.abs(i)<1e-10?0:i;
+ if(!b)return fmt(a,4);
+ const imag=(Math.abs(Math.abs(b)-1)<1e-10?'':fmt(Math.abs(b),4))+'i';
+ return (a?fmt(a,4)+(b<0?' − ':' + '):(b<0?'−':''))+imag;
+}
+function matrixGrid(mat){return `<span class="local-matrix" aria-label="Two by two matrix">${mat.flat().map(v=>`<span>${complexCell(v)}</span>`).join('')}</span>`}
+function initialPanel(){
+ const frame=initialFrame(circuit,focusQ).split(',');
+ const items=frame.map((a,j)=>{
+  const code=axes.indexOf(a.at(-1)),mat=operatorMatrix([[code,a.startsWith('-')?-1:1]],1);
+  return `<div class="initial-op"><div><b class="p${j?'Z':'X'}">Q<sub>${j?'z':'x'}</sub></b> = ${signedAxis(a,focusQ)}</div>${matrixGrid(mat)}</div>`;
+ }).join('');
+ $('#initial').innerHTML=`<div class="panelTitle"><h2>Initial descriptors</h2>${pick('wire',wires(),focusQ,'Inspect qubit')}</div>
+ <div class="initial-body"><p class="init-note">Local Pauli matrices · fixed reference</p><div class="initial-ops">${items}</div>
+ <div class="actions">${btn('input:'+focusQ,'Edit frame','','outline')}${btn('resetFrame:'+focusQ,'Reset','','outline',initialFrame(circuit,focusQ)==='X,Z')}</div></div>`;
+}
+function editFrame(q){
+ const list=[...frameSequences.keys()].map(f=>[f,f.replaceAll('-','−').replace(',',' / ')]);
+ dialog('Initial descriptors · '+qname(q),' <p>Choose the local Qx / Qz pair. The two axes must anticommute; the simulator embeds them on this wire’s tensor factor. Initial X and Z matrices use the fixed all-zero reference.</p><form id="frameForm"><label>Qx / Qz'+pick('framePair',list,initialFrame(circuit,q),'Initial Pauli frame')+'</label><div class="actions">'+btn('close','Cancel','','outline')+'<button class="primary">Apply</button></div></form>');
+ $('#frameForm').onsubmit=e=>{e.preventDefault();const f=$('#framePair').value;if(!frameSequences.has(f))return toast('Choose a valid frame.');modal.close();setFrame(q,f)};
+}
+function setFrame(q,f){
+ const frames=Array.from({length:circuit.n},(_,i)=>circuit.frames?.[i]??null);
+ frames[q]=f==='X,Z'?null:f;
+ const inputs=circuit.inputs.map((v,i)=>i===q?0:v);
+ focusQ=q;applyChange({...circuit,inputs,frames},step);
+}
+function matrixDialog(q,j){
+ const mat=operatorMatrix(model.desc[q][j],circuit.n),labels=mat.map((_,i)=>i.toString(2).padStart(circuit.n,'0'));
+ dialog('Matrix · '+qname(q)+' · Q'+ 'xyz'[j]+' · step '+step,
+   `<p>${mat.length} × ${mat.length} operator matrix. Basis labels are top-wire first; this is not a state vector.</p><div class="matrix-scroll"><table class="full-matrix"><thead><tr><th></th>${labels.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${mat.map((row,i)=>`<tr><th>${labels[i]}</th>${row.map(v=>`<td>${complexCell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,true)
+}
+function inspector(){
+ initialPanel();
+ $('#descriptors').innerHTML=`<div class="panelTitle"><h2>Q-number descriptors</h2>${ib('about','info','About descriptors',false,16)}${ib('details','expand','Inspect all descriptors')}</div>
+ <div class="tabrow">${wires().map(([q,s])=>btn('focus:'+q,s,'Inspect '+s,q===focusQ?'chosen':'')).join('')}</div>
+ <div class="equations">${model.desc[focusQ].map((t,j)=>btn('details:'+j,`<b class="p${'XYZ'[j]}">Q<sub>${'xyz'[j]}</sub></b><i>=</i><span>${formula(t,3,2)}</span>`,'Inspect Q'+'xyz'[j],'eq')).join('')}</div>`;
+}
+function game(){
+ const value=revealed?gameValue(model,eventBits):null;
+ const events=wires().flatMap(([q,l])=>[0,1].map(b=>['*'.repeat(q)+b+'*'.repeat(circuit.n-q-1),l+' = '+b]));
+ if(circuit.n>1)for(let i=0;i<2**circuit.n;i++){
+   const s=i.toString(2).padStart(circuit.n,'0');events.push([s,'|'+s+'⟩']);
+ }
+ $('#bets').innerHTML=`<div class="panelTitle"><h2>Quantum game</h2>${ib('rules','info','How the game works',false,16)}${revealed?ib('all','chart','All outcomes'):''}</div>
+ <div class="gameBody"><div class="payout">Win <b>100</b> credits if ${pick('event',events,eventBits,'Winning event')}</div>
+ ${revealed?`<div class="results"><div>Fair value<strong>${fmt(value,4)} cr</strong></div><div>Probability<strong>${fmt(value,4)}%</strong></div></div><div class="compare">Your price was ${bid} credits. ${Math.abs(bid-value)<.005?'A fair trade.':fmt(Math.abs(bid-value),2)+' '+(bid>value?'above':'below')+' fair value.'}</div><div class="actions">${btn('retry','Retry','','outline')}${btn('reason','See reasoning','','primary')}${btn('all','All outcomes','','outline')}</div>`:
+ `<div class="price"><label for="bid">Your fair price</label><output for="bid">${bid} <small>cr</small></output></div><div class="slide"><input id="bid" type="range" min="0" max="100" value="${bid}" style="--bid:${bid}%"><div><span>0</span><span>100</span></div></div>${btn('check','Check price','','primary wide')}`}</div>`;
+}
+function render(){
+ toolbar();library();diagram();transport();inspector();game();
+ $('#status').innerHTML='<span><i></i> Running locally</span>'+div+'<span>'+(kernel.fallback?'JavaScript':'WebAssembly')+'</span><span class="autosave">'+(cached?icon('check',14)+' Saved in browser':'Session only')+'</span>';
+}
+function dialog(title,body,wide=false){
+ stop();transport();modal.className=wide?'wideDialog':'';
+ modal.innerHTML='<div class="panelTitle"><h2>'+esc(title)+'</h2>'+ib('close','close','Close')+'</div><div class="content">'+body+'</div>';
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+function editGate(i,g,adding=false){
+ const {k,w,d}=g,isPair=multi(k);
+ dialog((adding?'Add ':'')+gates[k][0],`<p>${gates[k][1]}</p><form id="editGate">
+ <label>${isPair?(k==='SWAP'?'First wire':'Control'):'Wire'}${pick('first',wires(),w[0],'First wire')}</label>
+ ${isPair?'<label>'+(k==='SWAP'?'Second wire':'Target')+pick('second',wires(),w[1],'Second wire')+'</label>':''}
+ ${variable(k)?'<label>Angle in degrees<input type="number" id="angle" min="-3600" max="3600" step="any" required value="'+d+'"></label>':''}
+ <label>Step<input type="number" id="pos" value="${i+1}" min="1" max="${circuit.gates.length+(adding?1:0)}" required></label>
+ <div class="actions">${adding?btn('close','Cancel','','outline'):btn('delete:'+i,icon('trash')+' Delete','','danger')}<button class="primary">Apply</button></div></form>`);
+ $('#editGate').onsubmit=e=>{
+  e.preventDefault();const wires=[+$('#first').value];if(isPair)wires.push(+$('#second').value);
+  if(isPair&&wires[0]===wires[1])return toast('Choose two different wires.');
+  const pos=+$('#pos').value-1;
+  const ops=circuit.gates.slice();if(!adding)ops.splice(i,1);
+  ops.splice(pos,0,{k,w:wires,...(variable(k)?{d:+$('#angle').value}:{})});
+  modal.close();applyChange({...circuit,gates:ops});
+ };
+}
+function choose(k){
+ if(multi(k)&&circuit.n<2)return toast('Add a second qubit first.');
+ stop();pending=null;selected=selected===k?'':k;
+ if(innerWidth<=940)document.body.classList.remove('libOpen');
+ library();diagram();transport();
+}
+function place(i,q,k=selected){
+ if(!k){
+  dialog('Insert gate',`<p>Step ${i+1} on ${qname(q)}</p><div class="quick">${Object.keys(gates).map(a=>btn('insert:'+a+':'+i+':'+q,glyph(a),gates[a][0],'key '+gates[a][2],multi(a)&&circuit.n===1)).join('')}</div>`);return;
+ }
+ if(circuit.gates.length>=64)return toast('This circuit has reached 64 gates.');
+ if(multi(k)&&circuit.n===1)return toast('Add a second qubit first.');
+ if(multi(k)&&!pending){stop();selected=k;pending={i,q};library();diagram();transport();return}
+ if(pending&&pending.q===q)return toast('Choose a different wire.');
+ const op={k,w:pending?[pending.q,q]:[q]};i=pending?.i??i;
+ deselect();library();diagram();transport();
+ if(variable(k)){editGate(i,{...op,d:90},true);return}
+ const ops=circuit.gates.slice();ops.splice(i,0,op);applyChange({...circuit,gates:ops});
+}
+function saveFile(name,text,type){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+function details(j){
+ const qs=j==null?wires():[[focusQ,qname(focusQ)]];
+ dialog('Descriptors at step '+step,qs.map(([q,s])=>`<h3>${s}</h3>${model.desc[q].map((t,a)=>j!=null&&a!==+j?'':`<div class="fullEq"><b>Q<sub>${'xyz'[a]}</sub> = </b>${formula(t,Infinity,7)}</div>${btn('matrix:'+q+':'+a,'View matrix','','outline matrix-action')}<p>⟨Q<sub>${'xyz'[a]}</sub>⟩ = ${fmt(model.bloch[q][a],7)}</p>`).join('')}`).join('')+'<p>Tensor factors run from the top wire to the bottom. Values are rounded to seven decimal places.</p>',true)
+}
+function intermediate(){
+ const tests=[...eventBits].flatMap((b,q)=>b==='*'?[]:[[q,b]]);
+ if(tests.length===1){
+   const [q,b]=tests[0],z=model.bloch[q][2], terms=model.desc[q][2];
+   return `<p>In the fixed reference, every term with an X or Y factor contributes zero. The coefficients of the remaining terms add up to the Z expectation.</p>
+   <div class="math">Q<sub>z,${q+1}</sub> = ${formula(terms,6,5)}<br>⟨Q<sub>z,${q+1}</sub>⟩ = ${fmt(z,7)}<br>V = 100 × (1 ${b==='0'?'+':'−'} (${fmt(z,7)})) / 2</div>`;
+ }
+ const bits=Array(model.n).fill('*');
+ return '<p>Each additional constraint narrows the same ticket. The value at each line includes every preceding constraint.</p><div class="math">'+tests.map(([q,b])=>{
+  bits[q]=b;return bits.join('')+' &nbsp; '+fmt(gameValue(model,bits.join('')),6)+' credits';
+ }).join('<br>')+'</div><p>An asterisk accepts either bit.</p>';
+}
+function reasoning(){
+ const v=gameValue(model,eventBits), terms=[...eventBits].flatMap((b,q)=>b==='*'?[]:[`(I ${b==='1'?'−':'+'} Q<sub>z,${q+1}</sub>) / 2`]);
+ const outcome=eventBits.includes('*')?qname(eventBits.search(/[01]/))+' = '+eventBits.match(/[01]/)[0]:'|'+eventBits+'⟩';
+ dialog('From price to probability',`
+ <h3>The ticket</h3><p>You get 100 credits for ${outcome} and zero otherwise. What guaranteed payment would you accept in exchange for the ticket?</p>
+ <h3>Why a fair value exists</h3><p>Take credits as units of utility. In the Deutsch–Wallace account, an agent with consistent preferences who is indifferent to reward-preserving branching values a quantum game by the expectation of its reward operator. This uses the decision theorem and its rationality assumptions.</p>
+ <p>For two equal-weight alternatives, swapping their rewards leaves the game’s value unchanged. A ticket and its swapped copy together pay 100 for certain, so each is worth 50. The theorem extends this reasoning to unequal weights by refinement and continuity.</p>
+ <h3>This circuit at step ${step}</h3><p>Each factor selects the desired sign of a Z descriptor. Multiply the factors for a joint ticket, keeping all correlations.</p>
+ ${intermediate()}<div class="math">P = ${terms.map(t=>'['+t+']').join(' · ')}<br>R = 100 P<br>V = ⟨0…0| R |0…0⟩ = ${fmt(v,6)} credits</div>
+ <p>The descriptors include the input preparation, so the reference stays fixed. A sure payment of ${fmt(v,6)} credits has the same value as this ticket.</p>
+ <div class="math bright">p = V / 100 = ${fmt(v/100,8)} = ${fmt(v,6)}%</div>
+ <div class="actions">${btn('all','All outcomes','','primary')}${btn('retry','New price','','outline')}</div>`,true);
+}
+function action(name){
+ const [a,arg,s,t]=name.split(':'),i=+arg,n=circuit.n,m=circuit.gates.length;
+ switch(a){
+ case 'theme':
+  dark=!dark;
+  applyTheme();
+  try{localStorage.setItem(themeKey,dark?'dark':'light')}catch{}
+  toolbar();
+  $('#nav [data-action=theme]').focus({preventScroll:true});
+  break;
+ case 'close':modal.close();break;
+ case 'examples':dialog('Examples',presets.map(([title,count,,desc],j)=>btn('example:'+j,`<span><strong>${title}</strong><small>${desc}</small></span><code>${count}q</code>`,'','option')).join('')+btn('import',icon('upload')+' Import circuit','','outline import'));break;
+ case 'blank':case 'example':modal.close();applyChange(example(a==='blank'?5:i),undefined,true);document.body.classList.remove('libOpen');break;
+ case 'export':dialog('Export circuit',btn('json',icon('file',21)+'<span><strong>Circuit JSON</strong><small>Reopen this circuit in Quantum Lab.</small></span>','','option')+btn('csv',icon('layers',21)+'<span><strong>Q-number descriptors</strong><small>CSV for all wires at step '+step+'.</small></span>','','option')+btn('import',icon('upload')+' Import circuit','','outline import'));break;
+ case 'json':case 'csv':{
+   const file=circuit.name.replace(/[^\w-]+/g,'-').toLowerCase();
+   if(a==='json')saveFile(file+'.json',JSON.stringify(circuit,null,2),'application/json');
+   else saveFile(file+'-step-'+step+'.csv',['wire,axis,coefficient,pauli',...model.desc.flatMap((r,q)=>r.flatMap((terms,j)=>terms.map(([p,v])=>[q+1,'XYZ'[j],v,pauli(p,n)].join(','))))].join('\n'),'text/csv');
+   modal.close();break}
+ case 'import':$('#upload').click();break;
+ case 'guide':dialog('Lab guide',`<h3>Build a circuit</h3><p>Drag a gate onto a wire to insert it at that step. You can also pick a gate, then a wire. For a two-wire gate, pick the first wire and then the second. Click a placed gate to edit, reorder or delete it. Click an initial descriptor label or Edit frame to choose a valid local Pauli pair.</p>
+ <h3>Follow the calculation</h3><p>The purple line marks the current step. Use the Qx / Qz toolbar toggle to show Qₓ and Q𝓏 at the input and after every gate; click a label to inspect the complete expressions. Qᵧ remains in the inspector. Click a step number or use the left and right keys. Space starts or pauses playback. Undo and redo use ⌘/Ctrl Z and ⇧ ⌘/Ctrl Z.</p>
+ <p>Choose a qubit to inspect its local input matrices and evolved descriptors. Try comparing ${qname(0)} at step 2 with ${qname(2)} at step 8 of Quantum teleportation.</p>
+ <h3>Play the game</h3><p>Choose a winning event and offer a fair price for the ticket. Check your price to see the implied probability and the calculation.</p>
+ <h3>Local workspace</h3><p>Up to six qubits and 64 gates. Changes save in this browser when local storage is available. Export a circuit as JSON to keep a copy, then import it from Examples.</p><div class="actions">${btn('about','Descriptors','','outline')}${btn('rules','Game rules','','outline')}</div>`,true);break;
+ case 'about':dialog('Q-number descriptors','<p>Each wire has three operators, Qₓ, Qᵧ and Q𝓏. The lab computes U†σU for each axis through the current step. Only a gate’s participating wires change their descriptors.</p><p>Read X₁Z₂ as X ⊗ Z ⊗ I on the first and second wires; omitted factors are identity. Operators on distinct wires commute. A sum represents one operator. Click an equation to inspect its terms.</p><p>Descriptor expectations use the fixed all-zero reference. Operators can contain many tensor products and retain correlations even when their local expectations vanish.</p><a href="https://arxiv.org/abs/2012.11189" target="_blank" rel="noopener">Bédard · The ABC of Deutsch–Hayden Descriptors</a>');break;
+ case 'rules':dialog('Price a quantum ticket','<p>Choose a bit or a complete string in wire order. A 0 corresponds to the +1 sign of Q<sub>z</sub>, a 1 to −1.</p><p>The ticket pays 100 credits on a match and zero otherwise. Treat credits as units of utility. Move the slider to a guaranteed payment you would accept in its place.</p><p>Check your price to compare it with the Deutsch–Wallace value. Dividing that value by the winning payoff gives the decision weight for the event.</p><a href="https://arxiv.org/abs/0906.2718" target="_blank" rel="noopener">Wallace · The decision-theoretic proof</a>');break;
+ case 'rename':dialog('Rename circuit','<form id="rename"><input aria-label="Circuit name" maxlength="64" required value="'+esc(circuit.name)+'"><button class="primary">Save name</button></form>');$('#rename input').select();$('#rename').onsubmit=e=>{e.preventDefault();const name=$('#rename input').value.trim();if(name){modal.close();applyChange({...circuit,name},step)}};break;
+ case 'trace':{showTrace=!showTrace;toolbar();diagram();const x=origin+step*pitch;if(x<board.scrollLeft+90||x>board.scrollLeft+board.clientWidth-35)board.scrollLeft=Math.max(0,x-board.clientWidth*.55);break}
+ case 'boundary':{stop();focusQ=+s;eventBits=defaultEvent();go(i,false);
+  dialog('Descriptors for '+qname(focusQ)+' · step '+step,[0,2].map(j=>`<div class="fullEq"><b>Q<sub>${'xyz'[j]}</sub> = </b>${formula(model.desc[focusQ][j],Infinity,7)}</div>${btn('matrix:'+focusQ+':'+j,'View matrix','','outline matrix-action')}`).join('')+'<p>Tensor factors run from the top wire to the bottom. Values are rounded to seven decimal places.</p>',true);break}
+ case 'focus':focusQ=i;inspector();diagram();if(!revealed){eventBits=defaultEvent();game()}break;
+ case 'matrix':matrixDialog(i,+s);break;
+ case 'resetFrame':setFrame(i,'X,Z');break;
+ case 'details':details(arg);break;
+ case 'check':stop();transport();revealed=true;game();break;
+ case 'reason':reasoning();break;
+ case 'retry':modal.close();revealed=false;game();break;
+ case 'all':dialog('Outcome tickets',`<p>Each ticket pays 100 credits for one complete string at step ${step}. Wires run from top to bottom.</p><div class="prob header"><span>Outcome</span><span>Probability</span><span>Value</span></div>`+outcomes(model).map(([bits,p])=>`<div class="prob"><span>|${bits}⟩</span><span><i style="width:${p*100}%"></i>${fmt(p*100,5)}%</span><span>${fmt(p*100,5)} cr</span></div>`).join(''),true);break;
+ case 'toggle':document.body.classList.toggle(innerWidth<=940?'libOpen':'closed');break;
+ case 'expand':document.body.classList.toggle('expanded');toolbar();break;
+ case 'undo':travel(historyBack,historyForward);break;
+ case 'redo':travel(historyForward,historyBack);break;
+ case 'minus':case 'plus':case 'zoom':zoom=a==='zoom'?1:Math.max(.6,Math.min(1.6,Math.round((zoom+(a==='plus'?.1:-.1))*10)/10));toolbar();diagram();break;
+ case 'add':if(n<6)applyChange({...circuit,n:n+1,inputs:[...circuit.inputs,0],...(circuit.frames?{frames:[...circuit.frames,null]}:{})},step);board.scrollTop=board.scrollHeight;break;
+ case 'remove':{
+  if(n<=1)return;
+  const keep=circuit.gates.filter(g=>!g.w.includes(n-1));
+  if(keep.length<m)dialog('Remove '+qname(n-1)+'?',`<p>This also removes ${m-keep.length} connected gate(s).</p><div class="actions">${btn('close','Cancel','','outline')}${btn('removeYes','Remove','','danger')}</div>`);
+  else action('removeYes');break}
+ case 'removeYes':modal.close();applyChange({...circuit,n:n-1,inputs:circuit.inputs.slice(0,-1),...(circuit.frames?{frames:circuit.frames.slice(0,-1)}:{}),gates:circuit.gates.filter(g=>!g.w.includes(n-1))});break;
+ case 'clear':applyChange({...circuit,gates:[]});toast('Gates cleared. Undo to restore.');break;
+ case 'input':editFrame(i);break;
+ case 'delete':modal.close();applyChange({...circuit,gates:circuit.gates.filter((g,j)=>j!==i)});break;
+ case 'insert':modal.close();place(+s,+t,arg);break;
+ case 'cancel':deselect();library();diagram();transport();break;
+ case 'play':play();break;
+ case 'start':case 'prev':case 'next':case 'end':case 'jump':stop();go(({start:0,prev:step-1,next:step+1,end:m,jump:i})[a]);break;
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(innerWidth<=940 && document.body.classList.contains('libOpen') && !e.target.closest('aside') && b?.dataset.action!=='toggle'){document.body.classList.remove('libOpen');return}
+ if(!b){
+   if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+   if(innerWidth<=940&&!e.target.closest('aside'))document.body.classList.remove('libOpen');
+   return;
+ }
+ if(b.dataset.action)action(b.dataset.action);
+ else if(b.dataset.gate)choose(b.dataset.gate);
+ else if(b.dataset.slot)place(...b.dataset.slot.split(',').map(Number));
+ else if(b.dataset.op!=null)editGate(+b.dataset.op,circuit.gates[+b.dataset.op]);
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='bid'){bid=+e.target.value;e.target.style.setProperty('--bid',bid+'%');$('output').innerHTML=bid+' <small>cr</small>'}
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='wire')action('focus:'+e.target.value);
+ if(e.target.id==='event'){eventBits=e.target.value;revealed=false;game()}
+ if(e.target.id==='upload'&&e.target.files.length){
+   try{
+     const file=e.target.files[0];if(file.size>100000)throw Error();
+     const c=validate(JSON.parse(await file.text()));modal.close();applyChange(c,undefined,true);toast('Circuit imported');
+   }catch{toast('Choose a valid Quantum Lab JSON circuit.')}
+   e.target.value='';
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.target.matches('select,input,textarea'))return;
+ if(e.key==='Escape'){action('cancel');document.body.classList.remove('libOpen');return}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();action(e.shiftKey?'redo':'undo');return}
+ if(e.key===' '&&e.target.closest('button'))return;
+ const a=({' ':'play',ArrowLeft:'prev',ArrowRight:'next',Home:'start',End:'end'})[e.key];
+ if(a){e.preventDefault();action(a)}
+});
+document.addEventListener('dragstart',e=>{
+ const el=e.target.closest('[data-gate],[data-op]');if(!el)return;
+ stop();pending=null;selected='';drop={k:el.dataset.gate,index:el.dataset.op};
+ e.dataTransfer.setData('text/plain',drop.k||'Move gate');e.dataTransfer.effectAllowed=drop.k?'copy':'move';
+ tracks.classList.add('placing');
+});
+board.ondragover=e=>{
+ if(!drop)return;e.preventDefault();
+ const target=e.target.closest('[data-slot]');$$('.over').forEach(x=>x.classList.remove('over'));target?.classList.add('over');
+};
+board.ondrop=e=>{
+ if(!drop)return;e.preventDefault();
+ const target=e.target.closest('[data-slot]');if(!target)return;
+ const [i,q]=target.dataset.slot.split(',').map(Number);
+ const {k,index}=drop;drop=null;
+ if(k)place(i,q,k);
+ else{
+   const ops=circuit.gates.slice(),g={...ops.splice(+index,1)[0]};
+   if(g.w.length===1)g.w=[q];
+   else if(!g.w.includes(q))g.w=[q,g.w[1]];
+   ops.splice(Math.min(i,ops.length),0,g);applyChange({...circuit,gates:ops});
+ }
+};
+document.addEventListener('dragend',()=>{drop=null;library();diagram();transport()});
+render();
+new ResizeObserver(diagram).observe(board);
+
+</script>
+</body>
+</html>
