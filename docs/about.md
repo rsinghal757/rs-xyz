@@ -18,7 +18,7 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 - **General Electric** · 2019 — Research intern. Worked on physics-informed machine learning for predictive maintenance of aircraft engines.
 - **[Netomi](https://www.netomi.com/)** · 2018 — Machine learning intern. Built interpretable intent classification models for chatbots.
 
-## Things I've built
+## Projects
 
 - [GizzMail](https://gizzmail.com/) — A private feed for your thoughts, notes and AI conversations.
 - [Entangled]({{ '/entangled/' | relative_url }}) — A multiverse puzzle-platformer inspired by quantum mechanics.
@@ -26,7 +26,7 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 - [Quantum Lab]({{ '/dh-sim/' | relative_url }}) — A quantum circuit simulator based on the Deutsch–Hayden descriptor formalism and the decision-theoretic approach to quantum theory.
 - [Email Signature Generator](https://emailsignature.in/) — A tool for creating and customizing HTML email signatures.
 
-### Experiments
+## Experiments
 
 - [AiTone](https://github.com/rsinghal757/ai-tone) — A browser-based environment for coding music.
 - [BabyARC](https://github.com/rsinghal757/babyARC) — A small abstraction and reasoning dataset inspired by ARC.
