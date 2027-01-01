@@ -1,0 +1,33 @@
+name: Validate Jekyll static build
+on:
+  push:
+    branches: [railway/jekyll-lock-test]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.4"
+          working-directory: docs
+      - name: Resolve and check dependencies
+        run: |
+          bundle lock --add-platform x86_64-linux --add-platform aarch64-linux
+          echo 'BEGIN JEKYLL LOCKFILE'
+          cat Gemfile.lock
+          echo 'END JEKYLL LOCKFILE'
+          bundle install
+      - name: Build static website
+        run: |
+          bundle exec jekyll build
+          test -s _site/index.html
+          test -s _site/about/index.html
+          test -s _site/index.xml
+          test -s _site/books/index.html
+          ls -1 _site/posts
