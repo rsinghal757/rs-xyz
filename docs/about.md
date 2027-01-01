@@ -29,7 +29,6 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 ### Experiments
 
 - [AiTone](https://github.com/rsinghal757/ai-tone) — A browser-based environment for coding music.
-- Reader-1 — A Raspberry Pi-powered e-ink reader.
 - [BabyARC](https://github.com/rsinghal757/babyARC) — A small abstraction and reasoning dataset inspired by ARC.
 - [Quantum Computing Coloring Book](https://github.com/rsinghal757/quantum-coloring-book) — An interactive exploration of quantum computing.
 - [SAP-1](https://github.com/rsinghal757/sap-1) — A simple CPU emulator.
