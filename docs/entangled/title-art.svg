@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172734"/><stop offset=".62" stop-color="#617773"/><stop offset="1" stop-color="#273d4a"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#f8d7a0" stop-opacity=".7"/><stop offset="1" stop-color="#f8d7a0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2=".6" y2="1"><stop stop-color="#899a91"/><stop offset="1" stop-color="#293e44"/></linearGradient>
+ <linearGradient id="door" x2="0" y2="1"><stop stop-color="#fff3c6"/><stop offset="1" stop-color="#c78b4d"/></linearGradient>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M1 3h1m5 3h1m-4 2h1" stroke="#e9e5cc" stroke-opacity=".11" stroke-width="1"/></pattern>
+ <g id="ruin"><path d="M-50 55v-66a50 50 0 0 1 100 0v66h-14v-66a36 36 0 0 0-72 0v66z" fill="#9b9c83" stroke="#344a48" stroke-width="2"/><path d="M-58 55H58v10H-58z" fill="#566b64"/><path d="M-42-21H-32M32-21H42M-37-38l8 8M29-30l8-8M0-61v13" stroke="#d2c6a1" stroke-width="3"/></g>
+ <g id="traveller"><ellipse cx="0" cy="2" rx="20" ry="6" fill="#233842" opacity=".5"/><path d="M-10-30Q0-39 10-30l8 29h-36z" fill="#344a53" stroke="#1f343d" stroke-width="2"/><path d="M-11-25Q-26-23-40-28L-29-16-10-16z" fill="#eac384"/><circle cy="-43" r="13" fill="#d4d3b6" stroke="#304752" stroke-width="3"/><path d="M-6-45q11-4 14 3" stroke="#314b50" stroke-width="5" stroke-linecap="round"/></g>
+ <g id="island"><path d="M-156 0Q-97-22 0-16T156 0l-20 46-40 27-32 45-56 31-55-52-52-27-37-35z" fill="#334b53"/><path d="M-156 0Q-97-22 0-16T156 0L116 22H-116z" fill="#9ba98b"/><path d="M-116 22H116l-20 47-30 39-59 41-55-52-51-26z" fill="url(#stone)"/><path d="M-105 31l19 39m28-39 13 66m79-61-29 110m63-112-9 51" stroke="#293e46" stroke-width="1.5" opacity=".65"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/><circle cx="1160" cy="225" r="310" fill="url(#halo)"/><circle cx="1160" cy="225" r="125" fill="#ebd6a1" opacity=".87"/><circle cx="1191" cy="226" r="126" fill="#637773" opacity=".94"/>
+<g fill="#d9ccab" opacity=".65"><circle cx="869" cy="113" r="2"/><circle cx="967" cy="151" r="1.7"/><circle cx="1412" cy="148" r="2"/><circle cx="1321" cy="86" r="1.6"/><circle cx="1105" cy="60" r="1.5"/><circle cx="1542" cy="251" r="2"/><circle cx="722" cy="78" r="1.6"/></g>
+<path d="M0 630 198 470 305 512 421 400 510 468 649 346 765 462 896 390 1060 499 1297 369 1420 452 1600 340V900H0z" fill="#536d70" opacity=".63"/>
+<path d="M0 760 184 607 380 674 595 511 790 631 1020 503 1207 595 1400 521 1600 664v236H0z" fill="#3b565e" opacity=".9"/>
+<path d="M0 830 221 711 451 795 687 662 818 754 1034 698 1252 752 1451 663 1600 722V900H0z" fill="#243f48"/>
+<g opacity=".4" transform="translate(1400 420) scale(.45)"><use href="#island"/><use href="#ruin" transform="translate(12 -55)"/></g>
+<g opacity=".72" transform="translate(840 335) scale(.58)"><use href="#island"/><use href="#ruin" transform="translate(-20 -56)"/></g>
+<g transform="translate(1170 475) scale(1.28)"><use href="#island"/><g transform="translate(15 -60)"><path d="M-35 55v-65a35 35 0 0 1 70 0v65z" fill="url(#door)" opacity=".84"/><use href="#ruin"/><path d="M-36 58h72" stroke="#fff0c7" stroke-width="3"/></g><path d="M-131 7q27-18 48 0m144 0q20-21 45-8" fill="none" stroke="#627f6b" stroke-width="6"/></g>
+<g transform="translate(1450 680) scale(.76)"><use href="#island"/><use href="#ruin" transform="translate(-10 -55)"/><use href="#traveller" transform="translate(62 -7)"/></g>
+<g transform="translate(869 680) scale(1.12)"><use href="#island"/><use href="#traveller" transform="translate(25 -9)"/><path d="M-102 1l4-24m-4 24-14-12m14 12 16-18m-65 9 6-16m-6 16 11-11m173 9 7-24m-7 24-13-15m13 15 16-15" stroke="#829b71" stroke-width="4" stroke-linecap="round"/></g>
+<g stroke="#ead7ac" stroke-width="2" fill="none" stroke-dasharray="3 13" stroke-linecap="round"><path d="M895 657Q1020 592 1106 535Q1139 511 1183 483"/><path d="M895 657Q1132 747 1410 669"/><path d="M1183 483q150 42 237 169"/></g>
+<path d="M0 0h1600v900H0z" fill="url(#grain)"/>
+</svg>

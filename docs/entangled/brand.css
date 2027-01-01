@@ -1,0 +1,72 @@
+/* Entangled presentation only. The gameplay canvas, camera and state machines remain unchanged. */
+@font-face{font-family:Nunito;src:url('./fonts/Nunito_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url('./fonts/Nunito_700Bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
+:root{--ent-white:#fbfdf9;--ent-ink:#233b3e;--ent-deep:#1e673f;--ent-green:#72ce25;--ent-edge:#4ba913;--ent-soft:#d7e4d6;--ent-blue:#72cdeb;--ent-coral:#ff9c87;--ent-mute:#59715e;--ent-font:Nunito,system-ui,sans-serif}
+body{font-family:var(--ent-font)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ent-blue);outline-offset:4px}
+.title-screen{color-scheme:light;min-height:100svh;padding:clamp(28px,5vh,62px) 20px 70px;justify-content:center;align-items:center;background:var(--ent-white);color:var(--ent-ink)}
+.title-screen .art{background:url('./entangled-title-art.webp') center/cover no-repeat;z-index:0}
+.title-screen .shade,.title-screen .dust{display:none}
+.title-screen .cover{z-index:1;text-align:center;width:min(100%,680px);max-width:none;display:flex;align-items:center;flex-direction:column}
+.brand-mark{display:block;width:112px;height:62px;object-fit:cover;object-position:center;margin:auto}
+.title-screen h1{font:900 clamp(54px,8vw,112px)/1 var(--ent-font);letter-spacing:-.065em;color:var(--ent-deep);text-shadow:none}
+.title-screen .tagline{font:700 clamp(18px,2vw,28px)/1.4 var(--ent-font);color:var(--ent-mute);margin:6px 0 30px}
+.title-screen .main-menu{display:grid;gap:15px;width:min(100%,364px);max-width:none}
+.title-screen .main-menu a,.title-screen .main-menu button,.atlas .back,.atlas .continue,.menu button,.menu a,.actions button{font-family:var(--ent-font);font-weight:700;border-radius:13px;border:2px solid var(--ent-soft);background:white;color:var(--ent-ink);box-shadow:0 5px #cfdcd1;text-shadow:none;transition:background .12s,transform .12s,box-shadow .12s}
+.title-screen .main-menu a,.title-screen .main-menu button{position:relative;text-align:center;justify-content:center;letter-spacing:0;font-size:clamp(18px,2vw,26px);padding:10px 28px;min-height:56px}
+.title-screen .main-menu .primary,.atlas .continue,.menu .primary,dialog .primary{background:var(--ent-green);border:2px solid var(--ent-green);color:#174423;box-shadow:0 5px var(--ent-edge);border-radius:13px;font-weight:700}
+.title-screen .main-menu a:hover,.title-screen .main-menu button:hover,.atlas .back:hover,.menu button:hover,.menu a:hover,.actions button:hover{background:#edf7e8;transform:translateY(-1px)}
+.title-screen .main-menu .primary:hover,.atlas .continue:hover,.menu .primary:hover{background:#82da36}
+.title-screen .main-menu a:active,.title-screen .main-menu button:active,.menu button:active,.menu a:active,.actions button:active{transform:translateY(4px);box-shadow:0 1px #cfdcd1}
+.title-screen .main-menu .primary svg{position:absolute;right:16px;width:18px;height:18px}
+.title-screen .main-menu small{position:absolute;right:13px;font-size:11px;color:#6b8372;font-weight:700}
+.campaign-size{padding:9px 29px;border-radius:24px;margin:27px 0 0;background:#ecf6e6;color:#577650;font-weight:700;font-size:18px}
+.title-screen footer{z-index:1;justify-content:center;color:#7a8b7c;font:700 13px var(--ent-font);letter-spacing:.02em;text-align:center}
+.title-screen dialog{color-scheme:light;background:white;color:var(--ent-ink);border:2px solid var(--ent-soft);border-radius:18px;box-shadow:0 16px 64px #1e4b3c33}
+.title-screen dialog::backdrop{background:#244a3866;backdrop-filter:blur(4px)}
+.title-screen dialog .help-head h2{font:700 27px var(--ent-font)}.title-screen dialog p{color:var(--ent-ink)}.title-screen dialog .rules div{background:#f2f8ef;border-color:var(--ent-green);border-radius:8px}
+@media(max-width:700px){.title-screen{padding:20px 24px 135px;justify-content:center}.title-screen .art{background-size:155% auto;background-position:center bottom}.title-screen .cover h1{font-size:clamp(48px,11vw,76px);margin:0}.title-screen .tagline{margin:8px 0 20px;font-size:19px}.title-screen .main-menu{width:min(100%,310px);gap:12px}.title-screen .main-menu a,.title-screen .main-menu button{font-size:20px;min-height:49px}.campaign-size{font-size:15px;margin-top:20px}.title-screen footer{font-size:11px;bottom:14px}}
+@media(max-height:650px) and (min-width:701px){.title-screen{padding:16px 20px 37px}.brand-mark{height:42px;width:82px}.title-screen h1{font-size:66px}.title-screen .tagline{font-size:19px;margin:5px 0 15px}.title-screen .main-menu{gap:10px;width:300px}.title-screen .main-menu a,.title-screen .main-menu button{font-size:19px;min-height:38px;padding:6px 20px}.campaign-size{font-size:14px;margin-top:18px;padding:5px 20px}.title-screen footer{bottom:10px;font-size:11px}}
+/* Journey map presentation: existing chapter order, nodes, links and progress remain unchanged. */
+body:has(.atlas){color-scheme:light;background:var(--ent-white);color:var(--ent-ink)}
+.backdrop{background:var(--ent-white)}
+.atlas header{color:var(--ent-deep);letter-spacing:0}.atlas header span{font-size:24px;font-weight:900;letter-spacing:-.04em}
+.atlas .back,.atlas .continue{font-size:14px;box-shadow:0 3px #cfdcd1}.atlas .continue{box-shadow:0 3px var(--ent-edge)}
+.map-heading h1{font:900 clamp(34px,6vw,54px)/1.05 var(--ent-font);color:var(--ent-deep)}.map-heading p,.progress span,.chapter-header p,.chapter-header .tally,.atlas footer{color:var(--ent-mute)}
+.map-heading small,.chapter-header small{color:var(--ent-deep);font-weight:700}
+.track{background:#e4f0e2;height:9px}.track i{background:var(--ent-green)}
+.chapter,.first,.second,.third,.fourth{background:#fff;border:2px solid #d8e7d4;border-radius:18px;box-shadow:0 4px #e2eee1}
+.chapter-num{font:900 24px var(--ent-font);background:#e5f6d7;color:var(--ent-deep);border:2px solid #c7e5bb;border-radius:16px}
+.third .chapter-num{background:#dff4fa;border-color:#b7e4ef}.fourth .chapter-num{background:#ffe9e3;border-color:#f2c7bb}
+.chapter-header h2{font:900 27px/1.1 var(--ent-font);color:var(--ent-deep)}
+.level{color:var(--ent-ink)}.level:after,.level:before{border-color:#b8d7b6!important}
+.door{background:#f0f6ed;color:#709474;filter:none;box-shadow:0 3px #d3e1d0}.door span{font:700 21px var(--ent-font)}
+.label strong{font:700 14px/1.15 var(--ent-font)}.label small{color:#708270;font-size:11px}
+.level:hover .door{color:var(--ent-deep)}.level.current .door{background:var(--ent-green);color:var(--ent-deep);box-shadow:0 4px var(--ent-edge)}
+.level.current .label small{color:var(--ent-deep);font-weight:700}.level.complete .door{background:#d9f1cd;color:var(--ent-deep);box-shadow:0 3px #b2d5a8}.level.complete .label small{color:#437d4e}
+.level[aria-current] .door:after{background:var(--ent-green);box-shadow:none}.legend.done{background:#b2dba1}.legend.now{background:var(--ent-green)}
+/* Only HUD panels and UI controls; no canvas styling or geometry changes. */
+#hud .top .chapter{color:white;letter-spacing:.08em;font-weight:700;text-shadow:0 1px 4px #10252b}
+#hud .top .chapter::before{content:"";display:inline-block;width:21px;height:15px;margin-right:6px;background:url('./icon.svg') center/contain no-repeat;vertical-align:-3px}
+#hud .top .room{font-family:var(--ent-font);font-weight:700;color:#fff;text-shadow:0 2px 4px #10252b}
+#hud .actions button{min-height:36px;border-radius:10px;box-shadow:0 3px #c1d3c2;border-width:1px}
+#hud .objective{font-family:var(--ent-font);font-weight:700;background:rgba(251,253,249,.97);border:1px solid #d8e4d6;border-radius:13px;color:var(--ent-ink);box-shadow:0 3px #bdcbbd}
+#hud .dpad button,#hud .touch .hop{background:#f9fcf7;color:var(--ent-deep);border:2px solid #cfe1cb;box-shadow:0 3px #bed0bd;border-radius:12px}
+#hud .touch .hop{background:var(--ent-green);border-color:var(--ent-green);box-shadow:0 4px var(--ent-edge);border-radius:50%}
+#hud .hop.active,#hud .dpad button:active{background:#b9ee93;color:#174423}
+#hud .bar,#hud .weight-status{color:white;text-shadow:0 1px 3px #10252b}
+.overlay:not(.title){background:#fbfdf9f2;color:var(--ent-ink)}
+.overlay:not(.title) h2{color:var(--ent-deep);font:900 clamp(30px,7vw,62px)/1.08 var(--ent-font);letter-spacing:-.035em}
+.overlay:not(.title) p{color:var(--ent-ink)}
+#help.overlay{background:#fbfdf9f2}
+.overlay .menu .primary{background:var(--ent-green);color:#174423;box-shadow:0 4px var(--ent-edge)}
+.overlay .menu button,.overlay .menu a{border-radius:12px}
+.overlay .passage-grid button{background:white;color:var(--ent-ink);border:2px solid var(--ent-soft);border-radius:10px;box-shadow:0 3px #cfdcd1}
+.overlay .passage-grid button strong,.overlay .passage-grid button small{color:var(--ent-deep);font-family:var(--ent-font)}
+.overlay.title{color:var(--ent-ink);background:#fbfdf9ed;align-items:center;text-align:center;padding:24px}
+.overlay.title h1{font:900 clamp(48px,8vw,90px)/1 var(--ent-font);color:var(--ent-deep);text-shadow:none;letter-spacing:-.06em}
+.overlay.title h2,.overlay.title p,.overlay.title .sign{color:var(--ent-mute);font-family:var(--ent-font)}
+/* Light chip text must remain readable over the unchanged dark game world. */
+#hud .top .chapter{color:var(--ent-deep);background:#fbfdf9;border:1px solid #d8e7d4;box-shadow:0 2px #becdc0;text-shadow:none;border-radius:8px;padding:3px 7px;width:max-content;max-width:100%;margin:0}
+.overlay.title .brand-mark{margin:0 auto 12px;flex:none;width:80px;height:43px}
+.map-heading .track i{width:0}
