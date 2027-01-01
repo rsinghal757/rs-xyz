@@ -20,7 +20,7 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 
 ## Things I've built
 
-- [DH Simulator]({{ '/dh-sim/' | relative_url }}) — A quantum circuit simulator with live Deutsch–Hayden descriptors.
+- [Quantum Circuit Simulator]({{ '/dh-sim/' | relative_url }}) — Explore quantum circuits through live Deutsch–Hayden descriptors.
 - [Entangled]({{ '/entangled/' | relative_url }}) — A multiverse puzzle-platformer inspired by quantum mechanics.
 - [GizzMail](https://gizzmail.com/) — A private feed for your thoughts, notes and AI conversations.
 - [BabyARC](https://github.com/rsinghal757/babyARC) — A small abstraction and reasoning dataset inspired by ARC.
