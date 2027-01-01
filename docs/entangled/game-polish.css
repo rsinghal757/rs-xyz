@@ -27,3 +27,6 @@
  .touch{bottom:18px}
  #hud .keys{display:none}
 }
+
+#hud .objective{white-space:normal;overflow-wrap:break-word}
+.title h1.entangled-name{font-size:clamp(48px,8vw,104px);line-height:1}
