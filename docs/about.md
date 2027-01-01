@@ -30,14 +30,6 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 
 - **[Netomi](https://www.netomi.com/)** · 2018 — Machine learning intern. Built interpretable intent classification models for chatbots.
 
-## Experiments
-
-- [Email Signature Generator](https://emailsignature.in/) — A tool for creating and customizing HTML email signatures.
-- [AiTone](https://github.com/rsinghal757/ai-tone) — A browser-based environment for coding music.
-- [BabyARC](https://github.com/rsinghal757/babyARC) — A small abstraction and reasoning dataset inspired by ARC.
-- [Quantum Computing Coloring Book](https://github.com/rsinghal757/quantum-coloring-book) — An interactive exploration of quantum computing.
-- [SAP-1](https://github.com/rsinghal757/sap-1) — A simple CPU emulator.
-
 [GitHub](https://github.com/rsinghal757) · [LinkedIn](https://www.linkedin.com/in/rsinghal757/) · [Twitter](https://x.com/0xrohitsinghal) · [RSS]({{ '/index.xml' | relative_url }})
 
 If you'd like to discuss something I've written, or just talk about something interesting, feel free to [email me](mailto:rsinghal757@gmail.com).
