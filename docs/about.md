@@ -17,7 +17,6 @@ I'm particularly interested in computers, AI, physics and rockets. I like things
 
   - [GizzMail](https://gizzmail.com/) — A private feed for your thoughts, notes and AI conversations.
   - [Entangled]({{ '/entangled/' | relative_url }}) — A multiverse puzzle-platformer inspired by quantum mechanics.
-  - [Pebble](https://getpebble.in/) — An AI tutor for children learning to code.
   - [Quantum Lab]({{ '/dh-sim/' | relative_url }}) — A quantum circuit simulator based on the Deutsch–Hayden descriptor formalism and the decision-theoretic approach to quantum theory.
 
 - **[BiteSpeed](https://www.bitespeed.co/)** · 2022–24 — Product designer. Worked on multichannel marketing software for e-commerce brands.
